@@ -30,7 +30,6 @@ function initHeaderBehavior() {
         mobileDrawer.classList.toggle('is-open', open);
     }
 
-    // Event delegation ensures clicks on button or inner <span> bars always trigger
     document.addEventListener('click', (e) => {
         const toggleBtn = e.target.closest('#mobile-toggle');
         if (toggleBtn) {
@@ -41,26 +40,22 @@ function initHeaderBehavior() {
             return;
         }
 
-        // Close drawer when any link or action button inside it is clicked
         if (e.target.closest('#mobile-drawer a, #mobile-drawer button')) {
             setDrawerState(false);
             return;
         }
 
-        // Close drawer when tapping outside the header
         if (mobileDrawer.classList.contains('is-open') && !e.target.closest('#site-header')) {
             setDrawerState(false);
         }
     });
 
-    // Close drawer with Escape key
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && mobileDrawer.classList.contains('is-open')) {
             setDrawerState(false);
         }
     });
 
-    // Reset drawer if screen resizes back to desktop width
     window.addEventListener('resize', () => {
         if (window.innerWidth > 1024 && mobileDrawer.classList.contains('is-open')) {
             setDrawerState(false);
@@ -264,7 +259,7 @@ function initInteractiveModal() {
 }
 
 /**
- * Frontend-only validation & interactive confirmation for contact.php
+ * Frontend-only validation & interactive confirmation for contact.html
  */
 function initContactPageForm() {
     const form = document.getElementById('contact-page-form');

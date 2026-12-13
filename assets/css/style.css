@@ -55,7 +55,8 @@ body {
 
 button,
 input,
-select {
+select,
+textarea {
     font-family: inherit;
 }
 
@@ -88,7 +89,7 @@ a {
     top: 18px;
     left: 0;
     right: 0;
-    z-index: 100;
+    z-index: 1000;
     padding: 0 20px;
     transition: top 0.35s var(--transition-smooth);
 }
@@ -255,6 +256,8 @@ a {
 /* Mobile Toggle & Drawer */
 .mobile-toggle {
     display: none;
+    position: relative;
+    z-index: 1002;
     flex-direction: column;
     justify-content: center;
     align-items: center;
@@ -265,6 +268,8 @@ a {
     border: 1px solid var(--border-subtle);
     background: #ffffff;
     cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .mobile-toggle span {
@@ -273,6 +278,7 @@ a {
     height: 1.8px;
     background: #18181c;
     border-radius: 2px;
+    pointer-events: none;
     transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
@@ -288,11 +294,14 @@ a {
     transform: translateY(-5.8px) rotate(-45deg);
 }
 
-.mobile-drawer {
+.site-header .mobile-drawer {
+    position: relative;
+    z-index: 1001;
     max-width: 1120px;
     margin: 10px auto 0;
     background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--border-glass);
     border-radius: 24px;
     padding: 20px 24px;
@@ -300,8 +309,8 @@ a {
     display: none;
 }
 
-.mobile-drawer.is-open {
-    display: block;
+.site-header .mobile-drawer.is-open {
+    display: block !important;
     animation: drawerFadeIn 0.28s var(--transition-smooth);
 }
 
@@ -402,6 +411,7 @@ a {
     padding: 6px 16px;
     background: rgba(255, 255, 255, 0.86);
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(17, 17, 21, 0.1);
     border-radius: var(--radius-pill);
     font-size: 0.7rem;
@@ -488,6 +498,7 @@ a {
         radial-gradient(circle at 50% 0%, rgba(235, 65, 88, 0.14) 0%, transparent 62%),
         rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.96);
     box-shadow: var(--shadow-card);
 }
@@ -635,7 +646,7 @@ a {
 }
 
 /* ==========================================================================
-   EMPLOYER'S GAIN SPECIFIC COMPONENTS
+   EMPLOYER'S GAIN & JOB SEEKER'S GAIN COMPONENTS
    ========================================================================== */
 
 .guarantee-split-card {
@@ -796,6 +807,237 @@ a {
 
 .bench-cta-email a:hover {
     text-decoration: underline;
+}
+
+/* ==========================================================================
+   ABOUT US PAGE — THREE-COLUMN TRIAD CARDS
+   ========================================================================== */
+
+.about-triad-grid {
+    width: 100%;
+    max-width: 1040px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 26px;
+    text-align: left;
+}
+
+.about-triad-card {
+    padding: 30px 28px 32px;
+}
+
+.path-card-dark {
+    background: linear-gradient(165deg, #24242b 0%, #141418 58%, #0e0e11 100%);
+    color: #f4f4f6;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 22px 48px rgba(14, 14, 18, 0.22);
+}
+
+.path-card-dark:hover {
+    box-shadow: 0 28px 58px rgba(14, 14, 18, 0.3);
+}
+
+.step-pill-dark {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #f4f4f6;
+}
+
+.about-card-body {
+    font-size: 0.9rem;
+    line-height: 1.66;
+    margin-top: 16px;
+}
+
+.path-card-dark .about-card-body {
+    color: rgba(244, 244, 246, 0.9);
+}
+
+.path-card-light .about-card-body {
+    color: var(--text-secondary);
+}
+
+.path-card-crimson .about-card-body {
+    color: rgba(255, 255, 255, 0.95);
+}
+
+/* ==========================================================================
+   CONTACT US PAGE — DIRECT INFO CARDS, HQ CAMPUS & FORM CARD
+   ========================================================================== */
+
+.contact-hero-title {
+    margin-bottom: 34px;
+}
+
+.contact-info-grid {
+    max-width: 1000px;
+    margin-bottom: 24px;
+}
+
+.contact-info-card {
+    padding: 28px 30px;
+}
+
+.contact-detail-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 14px;
+    margin-bottom: 16px;
+}
+
+.contact-detail-list li {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.contact-icon-badge {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fff0f2;
+    border: 1px solid rgba(229, 36, 59, 0.2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-link-strong {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #111116;
+    transition: color 0.2s ease;
+}
+
+.contact-link-strong:hover {
+    color: var(--crimson-primary);
+}
+
+.contact-welcome-text {
+    font-size: 0.85rem;
+    line-height: 1.62;
+    color: var(--text-secondary);
+}
+
+.hq-layout {
+    display: grid;
+    grid-template-columns: 1fr 175px;
+    align-items: center;
+    gap: 18px;
+    margin-top: 16px;
+}
+
+.hq-address-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.hq-address-text {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.48;
+    color: #14141a;
+}
+
+.hq-photo-wrap {
+    width: 100%;
+    height: 112px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(17, 17, 21, 0.1);
+    box-shadow: 0 8px 20px rgba(20, 14, 18, 0.08);
+}
+
+.hq-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s var(--transition-smooth);
+}
+
+.contact-info-card:hover .hq-photo-img {
+    transform: scale(1.04);
+}
+
+.contact-form-card {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    padding: 32px 34px 30px;
+    text-align: left;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.contact-form-row {
+    margin-bottom: 16px;
+}
+
+.contact-field-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #34343e;
+    margin-bottom: 6px;
+}
+
+.contact-input {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 11px 15px;
+    font-size: 0.9rem;
+}
+
+.contact-textarea {
+    resize: vertical;
+    min-height: 124px;
+    line-height: 1.55;
+}
+
+.contact-form-error {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--crimson-primary);
+    margin-bottom: 14px;
+}
+
+.contact-form-actions {
+    margin-top: 6px;
+}
+
+.contact-success-panel {
+    text-align: center;
+    padding: 24px 12px 12px;
+}
+
+.contact-success-panel h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.contact-success-panel p {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    max-width: 540px;
+    margin: 0 auto 20px;
 }
 
 /* ==========================================================================
@@ -980,18 +1222,8 @@ a {
     color: var(--text-secondary);
 }
 
-.footer-links a:hover,
-.footer-link-btn:hover {
+.footer-links a:hover {
     color: var(--crimson-primary);
-}
-
-.footer-link-btn {
-    background: none;
-    border: none;
-    font-size: 0.84rem;
-    color: var(--text-secondary);
-    cursor: pointer;
-    padding: 0;
 }
 
 /* ==========================================================================
@@ -1001,9 +1233,10 @@ a {
 .modal-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 200;
+    z-index: 1200;
     background: rgba(18, 12, 16, 0.45);
     backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1215,6 +1448,13 @@ a {
     }
 }
 
+@media (max-width: 960px) {
+    .about-triad-grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+    }
+}
+
 @media (max-width: 900px) {
     .guarantee-split-card {
         grid-template-columns: 1fr;
@@ -1267,6 +1507,20 @@ a {
     }
 }
 
+@media (max-width: 640px) {
+    .hq-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hq-photo-wrap {
+        height: 150px;
+    }
+
+    .contact-form-card {
+        padding: 24px 20px;
+    }
+}
+
 @media (max-width: 520px) {
     .navbar-pill {
         padding: 8px 10px 8px 18px;
@@ -1306,287 +1560,4 @@ a {
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
-}
-
-/* ==========================================================================
-   ABOUT US PAGE — THREE-COLUMN TRIAD CARDS
-   ========================================================================== */
-
-.about-triad-grid {
-    width: 100%;
-    max-width: 1040px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    margin-bottom: 26px;
-    text-align: left;
-}
-
-.about-triad-card {
-    padding: 30px 28px 32px;
-}
-
-/* Dark Charcoal Glass Card */
-.path-card-dark {
-    background: linear-gradient(165deg, #24242b 0%, #141418 58%, #0e0e11 100%);
-    color: #f4f4f6;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: 0 22px 48px rgba(14, 14, 18, 0.22);
-}
-
-.path-card-dark:hover {
-    box-shadow: 0 28px 58px rgba(14, 14, 18, 0.3);
-}
-
-.step-pill-dark {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #f4f4f6;
-}
-
-.about-card-body {
-    font-size: 0.9rem;
-    line-height: 1.66;
-    margin-top: 16px;
-}
-
-.path-card-dark .about-card-body {
-    color: rgba(244, 244, 246, 0.9);
-}
-
-.path-card-light .about-card-body {
-    color: var(--text-secondary);
-}
-
-.path-card-crimson .about-card-body {
-    color: rgba(255, 255, 255, 0.95);
-}
-
-@media (max-width: 960px) {
-    .about-triad-grid {
-        grid-template-columns: 1fr;
-        max-width: 600px;
-    }
-}
-
-/* ==========================================================================
-   CONTACT US PAGE — DIRECT INFO CARDS, HQ CAMPUS & FORM CARD
-   ========================================================================== */
-
-.contact-hero-title {
-    margin-bottom: 34px;
-}
-
-.contact-info-grid {
-    max-width: 1000px;
-    margin-bottom: 24px;
-}
-
-.contact-info-card {
-    padding: 28px 30px;
-}
-
-.contact-detail-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-    margin-top: 14px;
-    margin-bottom: 16px;
-}
-
-.contact-detail-list li {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-}
-
-.contact-icon-badge {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: #fff0f2;
-    border: 1px solid rgba(229, 36, 59, 0.2);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
-.contact-link-strong {
-    font-size: 0.96rem;
-    font-weight: 700;
-    color: #111116;
-    transition: color 0.2s ease;
-}
-
-.contact-link-strong:hover {
-    color: var(--crimson-primary);
-}
-
-.contact-welcome-text {
-    font-size: 0.85rem;
-    line-height: 1.62;
-    color: var(--text-secondary);
-}
-
-/* HQ Address + Campus Photo Layout */
-.hq-layout {
-    display: grid;
-    grid-template-columns: 1fr 175px;
-    align-items: center;
-    gap: 18px;
-    margin-top: 16px;
-}
-
-.hq-address-block {
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-}
-
-.hq-address-text {
-    font-style: normal;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    line-height: 1.48;
-    color: #14141a;
-}
-
-.hq-photo-wrap {
-    width: 100%;
-    height: 112px;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid rgba(17, 17, 21, 0.1);
-    box-shadow: 0 8px 20px rgba(20, 14, 18, 0.08);
-}
-
-.hq-photo-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s var(--transition-smooth);
-}
-
-.contact-info-card:hover .hq-photo-img {
-    transform: scale(1.04);
-}
-
-/* Wide Frosted Glass Contact Form Card */
-.contact-form-card {
-    position: relative;
-    width: 100%;
-    max-width: 1000px;
-    padding: 32px 34px 30px;
-    text-align: left;
-    overflow: hidden;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.96);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
-}
-
-.contact-form-row {
-    margin-bottom: 16px;
-}
-
-.contact-field-label {
-    display: block;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #34343e;
-    margin-bottom: 6px;
-}
-
-.contact-input {
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 11px 15px;
-    font-size: 0.9rem;
-}
-
-.contact-textarea {
-    resize: vertical;
-    min-height: 124px;
-    line-height: 1.55;
-}
-
-.contact-form-error {
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: var(--crimson-primary);
-    margin-bottom: 14px;
-}
-
-.contact-form-actions {
-    margin-top: 6px;
-}
-
-.contact-success-panel {
-    text-align: center;
-    padding: 24px 12px 12px;
-}
-
-.contact-success-panel h3 {
-    font-size: 1.3rem;
-    font-weight: 800;
-    margin-bottom: 8px;
-}
-
-.contact-success-panel p {
-    font-size: 0.92rem;
-    color: var(--text-secondary);
-    max-width: 540px;
-    margin: 0 auto 20px;
-}
-
-@media (max-width: 640px) {
-    .hq-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .hq-photo-wrap {
-        height: 150px;
-    }
-
-    .contact-form-card {
-        padding: 24px 20px;
-    }
-}
-
-/* ==========================================================================
-   MOBILE HAMBURGER & DRAWER PRIORITY OVERRIDES
-   ========================================================================== */
-
-.site-header {
-    z-index: 1000;
-}
-
-.mobile-toggle {
-    position: relative;
-    z-index: 1002;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.mobile-toggle span {
-    pointer-events: none;
-}
-
-.site-header .mobile-drawer {
-    position: relative;
-    z-index: 1001;
-}
-
-.site-header .mobile-drawer.is-open {
-    display: block !important;
 }

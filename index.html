@@ -1,412 +1,437 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Connect directly with Prime Vendors. Secure projects without multiple layers or bench cashflow drag.">
-    <title>BENCHX — Direct Prime Vendor Placement</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="BenchX — Pay only after successful placements. Marketing partner for IT staffing companies with $0 upfront fee and $0 monthly retainer.">
+    <title>BenchX | Pay only after successful placements</title>
 
+    <link rel="icon" type="image/png" href="./assets/images/BenchX logo transparent.png">
+
+    <!-- Google Fonts: Sora (Headings) & Inter (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Sora:wght@700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <!-- Floating Glass Navigation Header -->
+    <!-- HEADER -->
     <header class="site-header" id="site-header">
-        <nav class="navbar-pill" aria-label="Primary Navigation">
-            <!-- Brand Logo (PNG) -->
-            <a href="index.html" class="brand-logo" aria-label="BENCHX Home">
+        <div class="container header-inner">
+            <a href="#top" class="brand-logo" aria-label="BenchX Home">
                 <img
-                    src="assets/images/logo.png"
-                    alt="BENCHX — Direct Prime Vendor Access"
-                    class="brand-logo-img"
-                    width="124"
-                    height="62"
+                    src="./assets/images/BenchX logo web header.png"
+                    alt="Bench X"
+                    class="header-logo-img"
+                    width="170"
+                    height="55"
                     decoding="async"
                 >
             </a>
 
-            <!-- Desktop Navigation Links -->
-            <ul class="nav-links" role="menubar">
-                    <li role="none">
-                        <a href="index.html" class="nav-link is-active-pill" role="menuitem">Home</a>
-                    </li>
-                    <li role="none">
-                        <a href="employer.html" class="nav-link" role="menuitem">Employer's Gain</a>
-                    </li>
-                    <li role="none">
-                        <a href="jobseekers.html" class="nav-link" role="menuitem">Job Seeker's Gain</a>
-                    </li>
-                    <li role="none">
-                        <a href="about.html" class="nav-link" role="menuitem">About Us</a>
-                    </li>
-                    <li role="none">
-                        <a href="contact.html" class="nav-link" role="menuitem">Contact Us</a>
-                    </li>
-                    <li role="none">
-                        <a href="https://md-ht-6.webhostbox.net:2096/" class="nav-link" role="menuitem" target="_blank" rel="noopener noreferrer">Webmail</a>
-                    </li>
-            </ul>
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav" aria-label="Primary Navigation">
+                <a href="#how" class="nav-link" data-nav-section="how">How We Do It</a>
+                <a href="#pricing" class="nav-link" data-nav-section="pricing">Pricing</a>
+                <a href="#consulting" class="nav-link" data-nav-section="consulting">Business Consulting</a>
+                <a href="#talk" class="nav-link" data-nav-section="talk">Contact</a>
+                <a href="#talk" class="btn-gray">Discuss Your Bench</a>
+            </nav>
 
-            <!-- Right Action Buttons -->
-            <div class="nav-actions">
-                <button type="button" class="btn btn-crimson btn-sm" data-open-modal="get-started">
-                    <span>Get Started</span>
-                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-                <button type="button" class="btn btn-glass-neutral btn-sm hide-mobile" data-open-modal="consult">
-                    Consult
-                </button>
+            <!-- Mobile Hamburger Button -->
+            <button
+                type="button"
+                class="mobile-toggle"
+                id="mobile-toggle"
+                aria-expanded="false"
+                aria-controls="mobile-drawer"
+                aria-label="Toggle Menu"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
 
-                <!-- Mobile Menu Toggle -->
-                <button type="button" class="mobile-toggle" id="mobile-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle Menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+        <!-- Mobile Smooth Accordion Drawer -->
+        <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation" aria-hidden="true">
+            <div class="mobile-drawer-overflow">
+                <div class="container mobile-drawer-inner">
+                    <a href="#how" class="mobile-nav-link">How We Do It</a>
+                    <a href="#pricing" class="mobile-nav-link">Pricing</a>
+                    <a href="#consulting" class="mobile-nav-link">Business Consulting</a>
+                    <a href="#talk" class="mobile-nav-link">Contact</a>
+                    <a href="#talk" class="btn-gray mobile-drawer-cta">Discuss Your Bench</a>
+                </div>
             </div>
         </nav>
-
-        <!-- Mobile Slide-Down Drawer -->
-        <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
-            <ul class="mobile-nav-list">
-                    <li>
-                        <a href="index.html" class="mobile-nav-link is-active">Home</a>
-                    </li>
-                    <li>
-                        <a href="employer.html" class="mobile-nav-link">Employer's Gain</a>
-                    </li>
-                    <li>
-                        <a href="jobseekers.html" class="mobile-nav-link">Job Seeker's Gain</a>
-                    </li>
-                    <li>
-                        <a href="about.html" class="mobile-nav-link">About Us</a>
-                    </li>
-                    <li>
-                        <a href="contact.html" class="mobile-nav-link">Contact Us</a>
-                    </li>
-                    <li>
-                        <a href="https://md-ht-6.webhostbox.net:2096/" class="mobile-nav-link" target="_blank" rel="noopener noreferrer">Webmail</a>
-                    </li>
-            </ul>
-            <div class="mobile-drawer-cta">
-                <button type="button" class="btn btn-crimson w-full" data-open-modal="get-started">Get Started &rarr;</button>
-                <button type="button" class="btn btn-glass-neutral w-full" data-open-modal="consult">Consult With Us</button>
-            </div>
-        </div>
     </header>
 
-    <main id="main-content">
-        <!-- HERO SECTION -->
-        <section class="hero-section" id="hero">
-            <!-- Full HD Page-Specific Hero Banner Image & Soft Glassmorphic Overlay -->
-            <div class="hero-banner-layer" aria-hidden="true">
-                <img
-                    src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80"
-                    onerror="this.onerror=null;this.src='https://images.pexels.com/photos/380769/pexels-photo-380769.jpeg?auto=compress&cs=tinysrgb&w=1920';"
-                    alt="Modern glass technology office workspace representing direct Prime Vendor IT placement"
-                    class="hero-banner-img"
-                    width="1920"
-                    height="1080"
-                    fetchpriority="high"
-                    decoding="async"
-                >
-                <div class="hero-banner-overlay"></div>
-            </div>
+    <main id="top">
+        <!-- 1. HERO SECTION -->
+        <section class="hero-section">
+            <div aria-hidden="true" class="right-edge-wash"></div>
 
-            <div class="container hero-container">
-                <!-- Top Eyebrow Pill -->
-                <div class="eyebrow-pill reveal-up">
-                    <svg class="sparkle-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                        <path d="M8 1L9.6 6.4L15 8L9.6 9.6L8 15L6.4 9.6L1 8L6.4 6.4L8 1Z" fill="#E5243B"/>
-                    </svg>
-                    <span>Direct Prime Vendor Access &bull; Zero Middle Layers</span>
-                </div>
+            <!-- Decorative Ruby Dot Grid -->
+            <svg aria-hidden="true" viewBox="0 0 1280 700" preserveAspectRatio="xMidYMid slice" class="bg-svg-layer dot-matrix-ambient">
+                <g fill="#9B111E" opacity=".14">
+                    <circle cx="930" cy="290" r="1.6"/><circle cx="930" cy="308" r="1.6"/><circle cx="930" cy="326" r="1.6"/><circle cx="930" cy="344" r="1.6"/><circle cx="930" cy="362" r="1.6"/><circle cx="930" cy="380" r="1.6"/><circle cx="930" cy="398" r="1.6"/><circle cx="930" cy="416" r="1.6"/>
+                    <circle cx="948" cy="290" r="1.6"/><circle cx="948" cy="308" r="1.6"/><circle cx="948" cy="326" r="1.6"/><circle cx="948" cy="344" r="1.6"/><circle cx="948" cy="362" r="1.6"/><circle cx="948" cy="380" r="1.6"/><circle cx="948" cy="398" r="1.6"/><circle cx="948" cy="416" r="1.6"/>
+                    <circle cx="966" cy="290" r="1.6"/><circle cx="966" cy="308" r="1.6"/><circle cx="966" cy="326" r="1.6"/><circle cx="966" cy="344" r="1.6"/><circle cx="966" cy="362" r="1.6"/><circle cx="966" cy="380" r="1.6"/><circle cx="966" cy="398" r="1.6"/><circle cx="966" cy="416" r="1.6"/>
+                    <circle cx="984" cy="290" r="1.6"/><circle cx="984" cy="308" r="1.6"/><circle cx="984" cy="326" r="1.6"/><circle cx="984" cy="344" r="1.6"/><circle cx="984" cy="362" r="1.6"/><circle cx="984" cy="380" r="1.6"/><circle cx="984" cy="398" r="1.6"/><circle cx="984" cy="416" r="1.6"/>
+                    <circle cx="1002" cy="290" r="1.6"/><circle cx="1002" cy="308" r="1.6"/><circle cx="1002" cy="326" r="1.6"/><circle cx="1002" cy="344" r="1.6"/><circle cx="1002" cy="362" r="1.6"/><circle cx="1002" cy="380" r="1.6"/><circle cx="1002" cy="398" r="1.6"/><circle cx="1002" cy="416" r="1.6"/>
+                    <circle cx="1020" cy="290" r="1.6"/><circle cx="1020" cy="308" r="1.6"/><circle cx="1020" cy="326" r="1.6"/><circle cx="1020" cy="344" r="1.6"/><circle cx="1020" cy="362" r="1.6"/><circle cx="1020" cy="380" r="1.6"/><circle cx="1020" cy="398" r="1.6"/><circle cx="1020" cy="416" r="1.6"/>
+                    <circle cx="1038" cy="290" r="1.6"/><circle cx="1038" cy="308" r="1.6"/><circle cx="1038" cy="326" r="1.6"/><circle cx="1038" cy="344" r="1.6"/><circle cx="1038" cy="362" r="1.6"/><circle cx="1038" cy="380" r="1.6"/><circle cx="1038" cy="398" r="1.6"/><circle cx="1038" cy="416" r="1.6"/>
+                    <circle cx="1056" cy="290" r="1.6"/><circle cx="1056" cy="308" r="1.6"/><circle cx="1056" cy="326" r="1.6"/><circle cx="1056" cy="344" r="1.6"/><circle cx="1056" cy="362" r="1.6"/><circle cx="1056" cy="380" r="1.6"/><circle cx="1056" cy="398" r="1.6"/><circle cx="1056" cy="416" r="1.6"/>
+                    <circle cx="1074" cy="290" r="1.6"/><circle cx="1074" cy="308" r="1.6"/><circle cx="1074" cy="326" r="1.6"/><circle cx="1074" cy="344" r="1.6"/><circle cx="1074" cy="362" r="1.6"/><circle cx="1074" cy="380" r="1.6"/><circle cx="1074" cy="398" r="1.6"/><circle cx="1074" cy="416" r="1.6"/>
+                    <circle cx="1092" cy="290" r="1.6"/><circle cx="1092" cy="308" r="1.6"/><circle cx="1092" cy="326" r="1.6"/><circle cx="1092" cy="344" r="1.6"/><circle cx="1092" cy="362" r="1.6"/><circle cx="1092" cy="380" r="1.6"/><circle cx="1092" cy="398" r="1.6"/><circle cx="1092" cy="416" r="1.6"/>
+                    <circle cx="1110" cy="290" r="1.6"/><circle cx="1110" cy="308" r="1.6"/><circle cx="1110" cy="326" r="1.6"/><circle cx="1110" cy="344" r="1.6"/><circle cx="1110" cy="362" r="1.6"/><circle cx="1110" cy="380" r="1.6"/><circle cx="1110" cy="398" r="1.6"/><circle cx="1110" cy="416" r="1.6"/>
+                    <circle cx="1128" cy="290" r="1.6"/><circle cx="1128" cy="308" r="1.6"/><circle cx="1128" cy="326" r="1.6"/><circle cx="1128" cy="344" r="1.6"/><circle cx="1128" cy="362" r="1.6"/><circle cx="1128" cy="380" r="1.6"/><circle cx="1128" cy="398" r="1.6"/><circle cx="1128" cy="416" r="1.6"/>
+                    <circle cx="1146" cy="290" r="1.6"/><circle cx="1146" cy="308" r="1.6"/><circle cx="1146" cy="326" r="1.6"/><circle cx="1146" cy="344" r="1.6"/><circle cx="1146" cy="362" r="1.6"/><circle cx="1146" cy="380" r="1.6"/><circle cx="1146" cy="398" r="1.6"/><circle cx="1146" cy="416" r="1.6"/>
+                    <circle cx="1164" cy="290" r="1.6"/><circle cx="1164" cy="308" r="1.6"/><circle cx="1164" cy="326" r="1.6"/><circle cx="1164" cy="344" r="1.6"/><circle cx="1164" cy="362" r="1.6"/><circle cx="1164" cy="380" r="1.6"/><circle cx="1164" cy="398" r="1.6"/><circle cx="1164" cy="416" r="1.6"/>
+                    <circle cx="1182" cy="290" r="1.6"/><circle cx="1182" cy="308" r="1.6"/><circle cx="1182" cy="326" r="1.6"/><circle cx="1182" cy="344" r="1.6"/><circle cx="1182" cy="362" r="1.6"/><circle cx="1182" cy="380" r="1.6"/><circle cx="1182" cy="398" r="1.6"/><circle cx="1182" cy="416" r="1.6"/>
+                    <circle cx="1200" cy="290" r="1.6"/><circle cx="1200" cy="308" r="1.6"/><circle cx="1200" cy="326" r="1.6"/><circle cx="1200" cy="344" r="1.6"/><circle cx="1200" cy="362" r="1.6"/><circle cx="1200" cy="380" r="1.6"/><circle cx="1200" cy="398" r="1.6"/><circle cx="1200" cy="416" r="1.6"/>
+                    <circle cx="1218" cy="290" r="1.6"/><circle cx="1218" cy="308" r="1.6"/><circle cx="1218" cy="326" r="1.6"/><circle cx="1218" cy="344" r="1.6"/><circle cx="1218" cy="362" r="1.6"/><circle cx="1218" cy="380" r="1.6"/><circle cx="1218" cy="398" r="1.6"/><circle cx="1218" cy="416" r="1.6"/>
+                    <circle cx="1236" cy="290" r="1.6"/><circle cx="1236" cy="308" r="1.6"/><circle cx="1236" cy="326" r="1.6"/><circle cx="1236" cy="344" r="1.6"/><circle cx="1236" cy="362" r="1.6"/><circle cx="1236" cy="380" r="1.6"/><circle cx="1236" cy="398" r="1.6"/><circle cx="1236" cy="416" r="1.6"/>
+                </g>
+            </svg>
 
-                <!-- Main Display Headline -->
-                <h1 class="hero-title reveal-up" style="--reveal-delay: 0.08s;">
-                    Tired of being on bench?<br>
-                    Bench affecting your <span class="headline-pill-outline">cashflow?</span>
+            <div class="container section-content">
+                <h1 class="hero-title hero-enter" style="--enter-delay: 0.04s;">
+                    Pay only after <span class="text-ruby">successful placements</span>
                 </h1>
 
-                <!-- Hero Subtitle -->
-                <p class="hero-subtitle reveal-up" style="--reveal-delay: 0.16s;">
-                    Connect directly with Prime Vendors. Secure projects without multiple layers.
-                </p>
+                <div class="hero-layout">
+                    <!-- Left Column: 4 Value Points + 2 CTA Buttons -->
+                    <div class="hero-left">
+                        <div class="hero-points-grid">
+                            <article class="hero-point hero-enter" style="--enter-delay: 0.12s;">
+                                <span class="point-icon" aria-hidden="true">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9B111E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 21V5l8-2v18M12 8l8 2v11M2 21h20M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/>
+                                    </svg>
+                                </span>
+                                <div class="point-copy">
+                                    <h3>Your company brand, at all times</h3>
+                                    <p>We represent you as the employer, avoiding confusion for markets, teams and consultants.</p>
+                                </div>
+                            </article>
 
-                <!-- Dual Path Cards (Job Seekers & Employers) -->
-                <div class="dual-cards-grid" id="dual-path">
-                    <!-- Card 01: For Job Seekers -->
-                    <article class="path-card path-card-light reveal-up" style="--reveal-delay: 0.22s;">
-                        <div class="card-top-accent-bar"></div>
-                        <div>
-                            <div class="card-header-meta">
-                                <span class="step-pill step-pill-light">01 / FOR JOB SEEKERS</span>
+                            <article class="hero-point hero-enter" style="--enter-delay: 0.18s;">
+                                <span class="point-icon" aria-hidden="true">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9B111E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h8M16 18h4"/>
+                                        <circle cx="16" cy="6" r="2"/>
+                                        <circle cx="8" cy="12" r="2"/>
+                                        <circle cx="14" cy="18" r="2"/>
+                                    </svg>
+                                </span>
+                                <div class="point-copy">
+                                    <h3>You predefine the terms</h3>
+                                    <p>Minimum sell rate, relocation preferences and other terms are set before we start.</p>
+                                </div>
+                            </article>
+
+                            <article class="hero-point hero-enter" style="--enter-delay: 0.24s;">
+                                <span class="point-icon" aria-hidden="true">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9B111E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>
+                                    </svg>
+                                </span>
+                                <div class="point-copy">
+                                    <h3>Your candidate market positioning</h3>
+                                    <p>We polish your consultants’ resumes and get them market and interview ready.</p>
+                                </div>
+                            </article>
+
+                            <article class="hero-point hero-enter" style="--enter-delay: 0.30s;">
+                                <span class="point-icon" aria-hidden="true">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9B111E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>
+                                    </svg>
+                                </span>
+                                <div class="point-copy">
+                                    <h3>You get real-time updates</h3>
+                                    <p>Full visibility, with you copied on all critical market exchanges.</p>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="hero-actions hero-enter" style="--enter-delay: 0.36s;">
+                            <a href="#talk" class="btn-gray">Discuss Your Bench</a>
+                            <a href="#how" class="btn-outline">See how we do it</a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Cost Box with 3D Ruby Lift & Tilted Circle -->
+                    <div class="hero-right hero-enter" style="--enter-delay: 0.22s;">
+                        <div class="cost-box-wrap">
+                            <div aria-hidden="true" class="cost-box-lift"></div>
+                            <div class="cost-box">
+                                <div class="placement-circle">PAY<br>AFTER<br>PLACEMENT</div>
+                                <h2 class="cost-box-title">What it costs to start</h2>
+
+                                <div class="cost-row">
+                                    <span>Upfront fee</span>
+                                    <b class="cost-zero">$0</b>
+                                </div>
+                                <div class="cost-row">
+                                    <span>Monthly retainer</span>
+                                    <b class="cost-zero">$0</b>
+                                </div>
+                                <div class="cost-row">
+                                    <span>Our team and systems</span>
+                                    <b class="cost-zero">$0</b>
+                                </div>
+
+                                <div class="cost-rate-row">
+                                    <span class="cost-rate">5% to 7%</span>
+                                </div>
+                                <div class="cost-rate-sub">of the sell rate, only after placement</div>
                             </div>
-                            <h2 class="path-card-title">Tired of being on bench?</h2>
-                            <p class="path-card-desc">
-                                Let us place you on projects by connecting you and your employer directly with Prime Vendors. Zero layers, higher rates.
-                            </p>
                         </div>
-                        <div class="path-card-footer">
-                            <button type="button" class="btn btn-card-white" data-open-modal="job-seeker">
-                                <span>Find a Project</span>
-                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                    <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </button>
-                            <span class="status-pill status-pill-light">Direct Placement</span>
-                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CHARCOAL THREE-COLUMN BAND -->
+        <section class="charcoal-band">
+            <svg aria-hidden="true" viewBox="0 0 1280 220" preserveAspectRatio="xMidYMid slice" class="bg-svg-layer">
+                <g stroke="#fff" opacity=".06" fill="none">
+                    <path d="M-200 260 L20 -20"/><path d="M-166 260 L54 -20"/><path d="M-132 260 L88 -20"/><path d="M-98 260 L122 -20"/>
+                    <path d="M-64 260 L156 -20"/><path d="M-30 260 L190 -20"/><path d="M4 260 L224 -20"/><path d="M38 260 L258 -20"/>
+                    <path d="M72 260 L292 -20"/><path d="M106 260 L326 -20"/><path d="M140 260 L360 -20"/><path d="M174 260 L394 -20"/>
+                    <path d="M208 260 L428 -20"/><path d="M242 260 L462 -20"/><path d="M276 260 L496 -20"/><path d="M310 260 L530 -20"/>
+                    <path d="M344 260 L564 -20"/><path d="M378 260 L598 -20"/><path d="M412 260 L632 -20"/><path d="M446 260 L666 -20"/>
+                    <path d="M480 260 L700 -20"/><path d="M514 260 L734 -20"/><path d="M548 260 L768 -20"/><path d="M582 260 L802 -20"/>
+                    <path d="M616 260 L836 -20"/><path d="M650 260 L870 -20"/><path d="M684 260 L904 -20"/><path d="M718 260 L938 -20"/>
+                    <path d="M752 260 L972 -20"/><path d="M786 260 L1006 -20"/><path d="M820 260 L1040 -20"/><path d="M854 260 L1074 -20"/>
+                    <path d="M888 260 L1108 -20"/><path d="M922 260 L1142 -20"/><path d="M956 260 L1176 -20"/><path d="M990 260 L1210 -20"/>
+                    <path d="M1024 260 L1244 -20"/><path d="M1058 260 L1278 -20"/><path d="M1092 260 L1312 -20"/><path d="M1126 260 L1346 -20"/>
+                    <path d="M1160 260 L1380 -20"/><path d="M1194 260 L1414 -20"/><path d="M1228 260 L1448 -20"/><path d="M1262 260 L1482 -20"/>
+                    <path d="M1296 260 L1516 -20"/><path d="M1330 260 L1550 -20"/><path d="M1364 260 L1584 -20"/><path d="M1398 260 L1618 -20"/>
+                </g>
+            </svg>
+
+            <div class="container section-content">
+                <div class="charcoal-grid">
+                    <div class="charcoal-item reveal-item" style="--reveal-delay: 0.05s;">
+                        <h3>Your brand</h3>
+                        <p>Buyers see your company name, with you as the employer.</p>
+                    </div>
+                    <div class="charcoal-item reveal-item" style="--reveal-delay: 0.14s;">
+                        <h3>Your rates</h3>
+                        <p>You set the minimum sell rate. We aim higher.</p>
+                    </div>
+                    <div class="charcoal-item reveal-item" style="--reveal-delay: 0.23s;">
+                        <h3>Your visibility</h3>
+                        <p>Same-day email on every opportunity and weekly check-ins.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. KEEP YOUR SALES TEAM BAND -->
+        <section class="sales-band">
+            <div aria-hidden="true" class="right-edge-wash"></div>
+            <div class="container section-content sales-inner reveal-item">
+                <h2>Keep your sales team.</h2>
+                <p>
+                    We work alongside them. We are not a staffing agency and we do not sit between you and buyers. We are your marketing partner.
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. HOW WE DO IT -->
+        <section id="how" class="how-section">
+            <div class="container section-content">
+                <h2 class="section-title reveal-item">How we do it</h2>
+
+                <div class="steps-grid">
+                    <article class="step-card reveal-item" style="--reveal-delay: 0.06s;">
+                        <div class="step-number">1</div>
+                        <h3>Kickoff</h3>
+                        <p>We start within 2 days of signing.</p>
                     </article>
 
-                    <!-- Card 02: For Employers -->
-                    <article class="path-card path-card-crimson reveal-up" style="--reveal-delay: 0.3s;">
-                        <div class="card-glass-sheen"></div>
-                        <div>
-                            <div class="card-header-meta">
-                                <span class="step-pill step-pill-crimson">02 / FOR EMPLOYERS</span>
-                            </div>
-                            <h2 class="path-card-title">Bench affecting your cashflow?</h2>
-                            <p class="path-card-desc">
-                                Deploy your benched candidates directly with Prime Vendors. You pay only after placement &mdash; zero risk, full results.
-                            </p>
-                        </div>
-                        <div class="path-card-footer">
-                            <button type="button" class="btn btn-card-frosted" data-open-modal="employer">
-                                <span>Deploy Candidates</span>
-                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                    <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </button>
-                            <span class="status-pill status-pill-crimson">Pay After Placement</span>
-                        </div>
+                    <article class="step-card reveal-item" style="--reveal-delay: 0.14s;">
+                        <div class="step-number">2</div>
+                        <h3>Position</h3>
+                        <p>We sharpen each resume and profile.</p>
+                    </article>
+
+                    <article class="step-card reveal-item" style="--reveal-delay: 0.22s;">
+                        <div class="step-number">3</div>
+                        <h3>Market</h3>
+                        <p>We reach buyers under your company name and website domain.</p>
+                    </article>
+
+                    <article class="step-card reveal-item" style="--reveal-delay: 0.30s;">
+                        <div class="step-number">4</div>
+                        <h3>Interview and place</h3>
+                        <p>We coach, schedule and follow up.</p>
                     </article>
                 </div>
             </div>
         </section>
 
-        <!-- METRICS / TRUST STRIP -->
-        <section class="metrics-strip" aria-label="Key Performance Highlights">
-            <div class="container">
-                <ul class="metrics-list">
-                    <li class="metric-item">40K+ Daily Inbound Emails</li>
-                    <li class="metric-dot" aria-hidden="true">&bull;</li>
-                    <li class="metric-item">100s Daily Inbound Calls</li>
-                    <li class="metric-dot" aria-hidden="true">&bull;</li>
-                    <li class="metric-item">0% Middle Layers</li>
-                    <li class="metric-dot" aria-hidden="true">&bull;</li>
-                    <li class="metric-item">Guaranteed Results</li>
-                </ul>
+        <!-- 5. ONE SIMPLE PRICING MODEL -->
+        <section id="pricing" class="pricing-section">
+            <svg aria-hidden="true" viewBox="0 0 1280 460" preserveAspectRatio="xMidYMid slice" class="bg-svg-layer dot-matrix-ambient">
+                <g fill="#9B111E" opacity=".14">
+                    <circle cx="30" cy="30" r="1.6"/><circle cx="30" cy="48" r="1.6"/><circle cx="30" cy="66" r="1.6"/><circle cx="30" cy="84" r="1.6"/><circle cx="30" cy="102" r="1.6"/><circle cx="30" cy="120" r="1.6"/><circle cx="30" cy="138" r="1.6"/>
+                    <circle cx="48" cy="30" r="1.6"/><circle cx="48" cy="48" r="1.6"/><circle cx="48" cy="66" r="1.6"/><circle cx="48" cy="84" r="1.6"/><circle cx="48" cy="102" r="1.6"/><circle cx="48" cy="120" r="1.6"/><circle cx="48" cy="138" r="1.6"/>
+                    <circle cx="66" cy="30" r="1.6"/><circle cx="66" cy="48" r="1.6"/><circle cx="66" cy="66" r="1.6"/><circle cx="66" cy="84" r="1.6"/><circle cx="66" cy="102" r="1.6"/><circle cx="66" cy="120" r="1.6"/><circle cx="66" cy="138" r="1.6"/>
+                    <circle cx="84" cy="30" r="1.6"/><circle cx="84" cy="48" r="1.6"/><circle cx="84" cy="66" r="1.6"/><circle cx="84" cy="84" r="1.6"/><circle cx="84" cy="102" r="1.6"/><circle cx="84" cy="120" r="1.6"/><circle cx="84" cy="138" r="1.6"/>
+                    <circle cx="102" cy="30" r="1.6"/><circle cx="102" cy="48" r="1.6"/><circle cx="102" cy="66" r="1.6"/><circle cx="102" cy="84" r="1.6"/><circle cx="102" cy="102" r="1.6"/><circle cx="102" cy="120" r="1.6"/><circle cx="102" cy="138" r="1.6"/>
+                    <circle cx="120" cy="30" r="1.6"/><circle cx="120" cy="48" r="1.6"/><circle cx="120" cy="66" r="1.6"/><circle cx="120" cy="84" r="1.6"/><circle cx="120" cy="102" r="1.6"/><circle cx="120" cy="120" r="1.6"/><circle cx="120" cy="138" r="1.6"/>
+                    <circle cx="138" cy="30" r="1.6"/><circle cx="138" cy="48" r="1.6"/><circle cx="138" cy="66" r="1.6"/><circle cx="138" cy="84" r="1.6"/><circle cx="138" cy="102" r="1.6"/><circle cx="138" cy="120" r="1.6"/><circle cx="138" cy="138" r="1.6"/>
+                    <circle cx="156" cy="30" r="1.6"/><circle cx="156" cy="48" r="1.6"/><circle cx="156" cy="66" r="1.6"/><circle cx="156" cy="84" r="1.6"/><circle cx="156" cy="102" r="1.6"/><circle cx="156" cy="120" r="1.6"/><circle cx="156" cy="138" r="1.6"/>
+                    <circle cx="174" cy="30" r="1.6"/><circle cx="174" cy="48" r="1.6"/><circle cx="174" cy="66" r="1.6"/><circle cx="174" cy="84" r="1.6"/><circle cx="174" cy="102" r="1.6"/><circle cx="174" cy="120" r="1.6"/><circle cx="174" cy="138" r="1.6"/>
+                    <circle cx="192" cy="30" r="1.6"/><circle cx="192" cy="48" r="1.6"/><circle cx="192" cy="66" r="1.6"/><circle cx="192" cy="84" r="1.6"/><circle cx="192" cy="102" r="1.6"/><circle cx="192" cy="120" r="1.6"/><circle cx="192" cy="138" r="1.6"/>
+                    <circle cx="210" cy="30" r="1.6"/><circle cx="210" cy="48" r="1.6"/><circle cx="210" cy="66" r="1.6"/><circle cx="210" cy="84" r="1.6"/><circle cx="210" cy="102" r="1.6"/><circle cx="210" cy="120" r="1.6"/><circle cx="210" cy="138" r="1.6"/>
+                    <circle cx="228" cy="30" r="1.6"/><circle cx="228" cy="48" r="1.6"/><circle cx="228" cy="66" r="1.6"/><circle cx="228" cy="84" r="1.6"/><circle cx="228" cy="102" r="1.6"/><circle cx="228" cy="120" r="1.6"/><circle cx="228" cy="138" r="1.6"/>
+                </g>
+                <g fill="#9B111E" opacity=".14">
+                    <circle cx="1050" cy="330" r="1.6"/><circle cx="1050" cy="348" r="1.6"/><circle cx="1050" cy="366" r="1.6"/><circle cx="1050" cy="384" r="1.6"/><circle cx="1050" cy="402" r="1.6"/><circle cx="1050" cy="420" r="1.6"/><circle cx="1050" cy="438" r="1.6"/>
+                    <circle cx="1068" cy="330" r="1.6"/><circle cx="1068" cy="348" r="1.6"/><circle cx="1068" cy="366" r="1.6"/><circle cx="1068" cy="384" r="1.6"/><circle cx="1068" cy="402" r="1.6"/><circle cx="1068" cy="420" r="1.6"/><circle cx="1068" cy="438" r="1.6"/>
+                    <circle cx="1086" cy="330" r="1.6"/><circle cx="1086" cy="348" r="1.6"/><circle cx="1086" cy="366" r="1.6"/><circle cx="1086" cy="384" r="1.6"/><circle cx="1086" cy="402" r="1.6"/><circle cx="1086" cy="420" r="1.6"/><circle cx="1086" cy="438" r="1.6"/>
+                    <circle cx="1104" cy="330" r="1.6"/><circle cx="1104" cy="348" r="1.6"/><circle cx="1104" cy="366" r="1.6"/><circle cx="1104" cy="384" r="1.6"/><circle cx="1104" cy="402" r="1.6"/><circle cx="1104" cy="420" r="1.6"/><circle cx="1104" cy="438" r="1.6"/>
+                    <circle cx="1122" cy="330" r="1.6"/><circle cx="1122" cy="348" r="1.6"/><circle cx="1122" cy="366" r="1.6"/><circle cx="1122" cy="384" r="1.6"/><circle cx="1122" cy="402" r="1.6"/><circle cx="1122" cy="420" r="1.6"/><circle cx="1122" cy="438" r="1.6"/>
+                    <circle cx="1140" cy="330" r="1.6"/><circle cx="1140" cy="348" r="1.6"/><circle cx="1140" cy="366" r="1.6"/><circle cx="1140" cy="384" r="1.6"/><circle cx="1140" cy="402" r="1.6"/><circle cx="1140" cy="420" r="1.6"/><circle cx="1140" cy="438" r="1.6"/>
+                    <circle cx="1158" cy="330" r="1.6"/><circle cx="1158" cy="348" r="1.6"/><circle cx="1158" cy="366" r="1.6"/><circle cx="1158" cy="384" r="1.6"/><circle cx="1158" cy="402" r="1.6"/><circle cx="1158" cy="420" r="1.6"/><circle cx="1158" cy="438" r="1.6"/>
+                    <circle cx="1176" cy="330" r="1.6"/><circle cx="1176" cy="348" r="1.6"/><circle cx="1176" cy="366" r="1.6"/><circle cx="1176" cy="384" r="1.6"/><circle cx="1176" cy="402" r="1.6"/><circle cx="1176" cy="420" r="1.6"/><circle cx="1176" cy="438" r="1.6"/>
+                    <circle cx="1194" cy="330" r="1.6"/><circle cx="1194" cy="348" r="1.6"/><circle cx="1194" cy="366" r="1.6"/><circle cx="1194" cy="384" r="1.6"/><circle cx="1194" cy="402" r="1.6"/><circle cx="1194" cy="420" r="1.6"/><circle cx="1194" cy="438" r="1.6"/>
+                    <circle cx="1212" cy="330" r="1.6"/><circle cx="1212" cy="348" r="1.6"/><circle cx="1212" cy="366" r="1.6"/><circle cx="1212" cy="384" r="1.6"/><circle cx="1212" cy="402" r="1.6"/><circle cx="1212" cy="420" r="1.6"/><circle cx="1212" cy="438" r="1.6"/>
+                    <circle cx="1230" cy="330" r="1.6"/><circle cx="1230" cy="348" r="1.6"/><circle cx="1230" cy="366" r="1.6"/><circle cx="1230" cy="384" r="1.6"/><circle cx="1230" cy="402" r="1.6"/><circle cx="1230" cy="420" r="1.6"/><circle cx="1230" cy="438" r="1.6"/>
+                    <circle cx="1248" cy="330" r="1.6"/><circle cx="1248" cy="348" r="1.6"/><circle cx="1248" cy="366" r="1.6"/><circle cx="1248" cy="384" r="1.6"/><circle cx="1248" cy="402" r="1.6"/><circle cx="1248" cy="420" r="1.6"/><circle cx="1248" cy="438" r="1.6"/>
+                </g>
+            </svg>
+
+            <div class="container section-content">
+                <h2 class="section-title reveal-item">One simple pricing model</h2>
+
+                <div class="pricing-grid">
+                    <article class="pricing-card pricing-card-charcoal reveal-item" style="--reveal-delay: 0.08s;">
+                        <div aria-hidden="true" class="pricing-sheen"></div>
+                        <div class="pricing-tier">5 or fewer consultants</div>
+                        <div class="pricing-rate">7%</div>
+                        <div class="pricing-sub">of the sell rate, after placement</div>
+                    </article>
+
+                    <article class="pricing-card pricing-card-ruby reveal-item" style="--reveal-delay: 0.16s;">
+                        <div aria-hidden="true" class="pricing-sheen"></div>
+                        <div class="pricing-tier">6 or more consultants</div>
+                        <div class="pricing-rate">5%</div>
+                        <div class="pricing-sub">of the sell rate, after placement</div>
+                    </article>
+                </div>
+
+                <p class="pricing-note reveal-item" style="--reveal-delay: 0.22s;">
+                    Applies for as long as each project runs. Invoiced monthly, payment due in 10 days.
+                </p>
             </div>
         </section>
 
-        <!-- THREE-COLUMN VALUE PROPOSITION SECTION -->
-        <section class="pillars-section" id="value-pillars">
+        <!-- 6. STRAIGHT ANSWERS, BEFORE YOU CALL -->
+        <section class="faq-section">
             <div class="container">
-                <div class="pillars-grid">
-                    <!-- Pillar 01 -->
-                    <article class="pillar-card reveal-up" style="--reveal-delay: 0.1s;">
-                        <div class="pillar-card-top">
-                            <span class="step-pill step-pill-light">01 / WHO WE ARE</span>
-                            <div class="pillar-icon-wrap" aria-hidden="true">
-                                <svg width="42" height="42" viewBox="0 0 44 44" fill="none">
-                                    <rect x="6" y="7" width="32" height="23" rx="4" fill="url(#coralGrad1)" fill-opacity="0.22" stroke="#E53E54" stroke-width="1.6"/>
-                                    <rect x="10" y="11" width="24" height="15" rx="2" fill="url(#coralGrad1)" fill-opacity="0.35"/>
-                                    <path d="M18 30L16 36H28L26 30" stroke="#E53E54" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                                    <path d="M13 36H31" stroke="#E53E54" stroke-width="1.8" stroke-linecap="round"/>
-                                    <defs>
-                                        <linearGradient id="coralGrad1" x1="6" y1="7" x2="38" y2="36" gradientUnits="userSpaceOnUse">
-                                            <stop stop-color="#FF7A8A"/>
-                                            <stop offset="1" stop-color="#D9233B"/>
-                                        </linearGradient>
-                                    </defs>
-                                </svg>
-                            </div>
-                        </div>
-                        <h3 class="pillar-card-title">Direct Prime Vendor Agency</h3>
-                        <p class="pillar-card-desc">
-                            We are a specialized marketing agency connecting employers directly with Buyers and Prime Vendors. Results guaranteed through our 'Pay Only After Placement' model.
-                        </p>
-                        <button type="button" class="pillar-link" data-open-modal="about">
-                            <span>Learn about us</span>
-                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
+                <h2 class="section-title faq-heading reveal-item">Straight answers, before you call</h2>
+
+                <div class="faq-grid">
+                    <article class="faq-item reveal-item" style="--reveal-delay: 0.04s;">
+                        <h3>Why no fee up front?</h3>
+                        <p>We are confident in our work. We earn only after you do.</p>
                     </article>
 
-                    <!-- Pillar 02 -->
-                    <article class="pillar-card reveal-up" style="--reveal-delay: 0.2s;">
-                        <div class="pillar-card-top">
-                            <span class="step-pill step-pill-light">02 / WHAT WE DO</span>
-                            <div class="pillar-icon-wrap" aria-hidden="true">
-                                <svg width="42" height="42" viewBox="0 0 44 44" fill="none">
-                                    <path d="M22 22L12 12M22 22L32 13M22 22L13 32M22 22L31 31" stroke="#E53E54" stroke-width="1.6" stroke-linecap="round"/>
-                                    <circle cx="22" cy="22" r="5" fill="url(#coralGrad2)" stroke="#E53E54" stroke-width="1.5"/>
-                                    <circle cx="11" cy="11" r="3.5" fill="#FFD6DC" stroke="#E53E54" stroke-width="1.5"/>
-                                    <circle cx="33" cy="12" r="3.5" fill="#FFD6DC" stroke="#E53E54" stroke-width="1.5"/>
-                                    <circle cx="12" cy="33" r="3.5" fill="#FFD6DC" stroke="#E53E54" stroke-width="1.5"/>
-                                    <circle cx="32" cy="32" r="3.5" fill="#FFD6DC" stroke="#E53E54" stroke-width="1.5"/>
-                                    <defs>
-                                        <linearGradient id="coralGrad2" x1="17" y1="17" x2="27" y2="27" gradientUnits="userSpaceOnUse">
-                                            <stop stop-color="#FF7A8A"/>
-                                            <stop offset="1" stop-color="#D9233B"/>
-                                        </linearGradient>
-                                    </defs>
-                                </svg>
-                            </div>
-                        </div>
-                        <h3 class="pillar-card-title">Eliminating Middle Layers</h3>
-                        <p class="pillar-card-desc">
-                            Decades of industry experience lining up interviews directly with Prime Vendors. Avoid immigration complications and secure significantly higher rates.
-                        </p>
-                        <button type="button" class="pillar-link" data-open-modal="approach">
-                            <span>Our approach</span>
-                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
+                    <article class="faq-item reveal-item" style="--reveal-delay: 0.08s;">
+                        <h3>Whose name do buyers see?</h3>
+                        <p>Yours. We market your consultants as your company.</p>
                     </article>
 
-                    <!-- Pillar 03 -->
-                    <article class="pillar-card reveal-up" style="--reveal-delay: 0.3s;">
-                        <div class="pillar-card-top">
-                            <span class="step-pill step-pill-light">03 / HOW WE DO IT</span>
-                            <div class="pillar-icon-wrap" aria-hidden="true">
-                                <svg width="42" height="42" viewBox="0 0 44 44" fill="none">
-                                    <path d="M27.5 8.5C32.5 8.5 35.5 11.5 35.5 16.5C35.5 23 27 30.5 21 32.5L11.5 23C13.5 17 21 8.5 27.5 8.5Z" fill="url(#coralGrad3)" fill-opacity="0.3" stroke="#E53E54" stroke-width="1.6" stroke-linejoin="round"/>
-                                    <circle cx="26.5" cy="17.5" r="2.8" fill="#FFFFFF" stroke="#E53E54" stroke-width="1.5"/>
-                                    <path d="M11.5 23L7.5 25L10.5 29.5L15 26.5" stroke="#E53E54" stroke-width="1.5" stroke-linejoin="round"/>
-                                    <path d="M21 32.5L19 36.5L14.5 33.5L17.5 29" stroke="#E53E54" stroke-width="1.5" stroke-linejoin="round"/>
-                                    <path d="M8 36L12.5 31.5" stroke="#E53E54" stroke-width="1.7" stroke-linecap="round"/>
-                                    <defs>
-                                        <linearGradient id="coralGrad3" x1="11" y1="8" x2="35" y2="33" gradientUnits="userSpaceOnUse">
-                                            <stop stop-color="#FF7A8A"/>
-                                            <stop offset="1" stop-color="#D9233B"/>
-                                        </linearGradient>
-                                    </defs>
-                                </svg>
-                            </div>
-                        </div>
-                        <h3 class="pillar-card-title">Custom Inbound Engine</h3>
-                        <p class="pillar-card-desc">
-                            Proprietary engines driving 40K+ daily inbound opportunities and hundreds of inbound calls. Expert team fast-tracks benched candidates with 100% transparency.
-                        </p>
-                        <button type="button" class="pillar-link" data-open-modal="engine">
-                            <span>See how it works</span>
-                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
+                    <article class="faq-item reveal-item" style="--reveal-delay: 0.12s;">
+                        <h3>Who decides the rate?</h3>
+                        <p>You set the minimum. If it is far from the market, we tell you why.</p>
                     </article>
+
+                    <article class="faq-item reveal-item" style="--reveal-delay: 0.16s;">
+                        <h3>Which consultants can we send?</h3>
+                        <p>Your direct W-2 employees.</p>
+                    </article>
+
+                    <article class="faq-item reveal-item" style="--reveal-delay: 0.20s;">
+                        <h3>Will you hire our consultants?</h3>
+                        <p>No. Neither side hires the other's people.</p>
+                    </article>
+
+                    <article class="faq-item reveal-item" style="--reveal-delay: 0.24s;">
+                        <h3>Can we stop?</h3>
+                        <p>Yes, with 30 days' written notice. Terms continue for consultants already placed.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. NEED HELP BEYOND THE BENCH? -->
+        <section id="consulting" class="consulting-section">
+            <div class="container consulting-inner reveal-item">
+                <div class="consulting-copy">
+                    <h2>Need help beyond the bench?</h2>
+                    <p>Business consulting for staffing companies, on site or remote. Client work stays confidential.</p>
+                </div>
+                <a href="#talk" class="btn-black">Ask about consulting</a>
+            </div>
+        </section>
+
+        <!-- 8. LET'S DISCUSS YOUR BENCH -->
+        <section id="talk" class="talk-section">
+            <div class="container talk-inner">
+                <div class="talk-copy reveal-item">
+                    <h2>Let&#39;s discuss your bench.</h2>
+                    <p>Read it all, then bring us your questions.</p>
+                </div>
+
+                <div class="talk-form-col reveal-item" style="--reveal-delay: 0.12s;">
+                    <form class="bench-card" id="bench-report-form" novalidate>
+                        <h3>Send us your bench report</h3>
+
+                        <label for="em" class="form-label">Work email</label>
+                        <input id="em" name="work_email" type="email" placeholder="you@company.com" class="form-input" required>
+
+                        <label for="f" class="form-label">Bench report</label>
+                        <input id="f" name="bench_report" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv" class="form-file">
+                        <span class="file-hint">PDF, DOCX, XLSX, or CSV (max 10 MB)</span>
+
+                        <p id="form-feedback" class="form-feedback" role="status" hidden></p>
+
+                        <button type="submit" class="btn-ruby-submit">Send report</button>
+                    </form>
                 </div>
             </div>
         </section>
     </main>
-    <!-- Clean Minimalist Footer -->
+
+    <!-- FOOTER -->
     <footer class="site-footer">
         <div class="container footer-inner">
-            <div class="footer-brand">
-                <a href="index.html" class="footer-logo-link" aria-label="BENCHX Home">
-                    <img
-                        src="assets/images/logo.png"
-                        alt="BENCHX — Direct Prime Vendor Access"
-                        class="footer-logo-img"
-                        width="96"
-                        height="48"
-                        loading="lazy"
-                        decoding="async"
-                    >
-                </a>
-                <span class="footer-sep">&bull;</span>
-                <span class="footer-copy">&copy; 2026 BenchX Marketing Agency. All rights reserved.</span>
+            <img
+                src="./assets/images/BenchX logo web footer, white letters.png"
+                alt="Bench X"
+                class="footer-logo-img"
+                width="150"
+                height="49"
+                loading="lazy"
+                decoding="async"
+            >
+            <div class="footer-contact">
+                <a href="mailto:hello@benchx.pro">hello@benchx.pro</a><br>
+                <a href="tel:+16099600800">+1 609 960 0800</a>
             </div>
-            <div class="footer-links">
-                <a href="index.html">Home</a>
-                <a href="employer.html">Employer's Gain</a>
-                <a href="jobseekers.html">Job Seeker's Gain</a>
-                <a href="about.html">About Us</a>
-                <a href="contact.html">Contact Us</a>
-                <a href="https://md-ht-6.webhostbox.net:2096/" target="_blank" rel="noopener noreferrer">Webmail</a>
-            </div>
+            <div class="footer-copy">&copy; BenchX. All rights reserved.</div>
         </div>
     </footer>
-
-    <!-- Interactive Frontend Action Modal (Pure Frontend Demonstration) -->
-    <div class="modal-backdrop" id="action-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div class="modal-glass-card">
-            <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close modal">
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-                    <path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                </svg>
-            </button>
-
-            <div class="modal-badge" id="modal-badge">DIRECT PRIME VENDOR ACCESS</div>
-            <h3 class="modal-title" id="modal-title">Connect Directly With Prime Vendors</h3>
-            <p class="modal-desc" id="modal-desc">
-                Submit your details below for a frontend demonstration of our direct placement workflow.
-            </p>
-
-            <!-- Interactive Frontend Form Demo -->
-            <form class="modal-form" id="frontend-demo-form" novalidate>
-                <div class="form-row">
-                    <label class="form-label" for="demo-role">I am inquiring as</label>
-                    <select class="form-control" id="demo-role" name="role">
-                        <option value="employer">Employer (Bench Candidates)</option>
-                        <option value="job-seeker">Job Seeker (On Bench)</option>
-                        <option value="vendor">Prime Vendor / Buyer</option>
-                    </select>
-                </div>
-
-                <div class="form-grid-2">
-                    <div class="form-row">
-                        <label class="form-label" for="demo-name">Full Name</label>
-                        <input type="text" class="form-control" id="demo-name" placeholder="Alex Morgan" required>
-                    </div>
-                    <div class="form-row">
-                        <label class="form-label" for="demo-email">Work Email</label>
-                        <input type="email" class="form-control" id="demo-email" placeholder="alex@company.com" required>
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <label class="form-label" for="demo-skill">Primary Tech Stack / Requirement</label>
-                    <input type="text" class="form-control" id="demo-skill" placeholder="e.g., Java Full Stack, Cloud DevOps, SAP, Data Engineering">
-                </div>
-
-                <div class="form-row" id="bench-report-upload-row" hidden>
-                    <label class="form-label" id="demo-upload-label" for="demo-bench-file">Attach Document (Frontend Preview)</label>
-                    <input type="file" class="form-control form-control-file" id="demo-bench-file" accept=".pdf,.doc,.docx,.csv,.xlsx,.xls">
-                    <small class="form-hint" id="demo-file-status"></small>
-                </div>
-
-                <div class="modal-form-actions">
-                    <button type="submit" class="btn btn-crimson w-full">
-                        <span>Request Direct Match</span>
-                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                            <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </div>
-            </form>
-
-            <!-- Frontend Confirmation State -->
-            <div class="modal-success-state" id="modal-success-state" hidden>
-                <div class="success-icon-circle">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                        <path d="M5 13L9 17L19 7" stroke="#E5243B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
-                <h4>Preview Request Logged</h4>
-                <p>Thank you! In production, our 40K+ daily inbound matching engine routes your profile straight to verified Prime Vendors with zero middle layers.</p>
-                <button type="button" class="btn btn-glass-neutral" id="modal-reset-btn">Back to Website</button>
-            </div>
-        </div>
-    </div>
 
     <script src="assets/js/main.js"></script>
 </body>

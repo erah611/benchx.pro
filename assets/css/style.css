@@ -1132,7 +1132,7 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
 
 .how-page-main {
     background-color: var(--tint-top);
-    padding: 68px 24px 96px;
+    padding: 30px 24px 96px;
     min-height: calc(100vh - 91px);
 }
 
@@ -1706,7 +1706,7 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
 
 .contact-page-main {
     background-color: var(--tint-top);
-    padding: 64px 24px 96px;
+    padding: 30px 24px 96px;
     min-height: calc(100vh - 91px);
 }
 
@@ -2197,7 +2197,7 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
 
 .consulting-page-main {
     background-color: var(--tint-top);
-    padding: 64px 24px 88px;
+    padding: 20px 24px 88px;
     min-height: calc(100vh - 91px);
 }
 

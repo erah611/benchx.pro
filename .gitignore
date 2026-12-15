@@ -1,3 +1,45 @@
 dist/
 node_modules/
 .wrangler/
+
+
+# Environment and secret configuration
+.env
+.env.*
+!.env.example
+config/config.local.php
+config/secrets.php
+
+# Dependencies (if Composer is used)
+vendor/
+
+# Logs
+*.log
+logs/
+
+# Temporary and cache files
+tmp/
+temp/
+cache/
+.cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.zip
+
+# Git internal directory
+.git/
+
+# Local development configuration
+php.ini

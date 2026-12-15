@@ -1,0 +1,9 @@
+# Deny all direct web access to server-side libraries and logs.
+# (Defense in depth: works even if mod_rewrite is unavailable.)
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

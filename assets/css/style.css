@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BenchX — Complete Stylesheet (Home + How We Do It + Responsive)
+   BenchX — Complete Stylesheet (Home + All Subpages + Responsive)
    ========================================================================== */
 
 :root {
@@ -54,14 +54,6 @@ img {
     max-width: 100%;
 }
 
-/* Smooth anchor alignment while scrolling */
-#how,
-#pricing,
-#consulting,
-#talk {
-    scroll-margin-top: 84px;
-}
-
 .container {
     max-width: 1120px;
     margin: 0 auto;
@@ -89,6 +81,18 @@ img {
 
 .text-ruby {
     color: var(--ruby);
+}
+
+.w-full {
+    width: 100%;
+}
+
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
 }
 
 /* ==========================================================================
@@ -132,7 +136,6 @@ img {
     animation: dotPulse 7s ease-in-out infinite;
 }
 
-/* Scroll-triggered reveal items (progressive enhancement via html.js-reveal-ready) */
 html.js-reveal-ready .reveal-item {
     opacity: 0;
     transform: translateY(18px);
@@ -411,14 +414,17 @@ html.js-reveal-ready .reveal-item.is-visible {
 }
 
 /* ==========================================================================
-   HOME PAGE — 1. HERO SECTION
+   HOME PAGE — HERO SECTION & 3D COST CARD
    ========================================================================== */
 
 .hero-section {
     position: relative;
     overflow: hidden;
     background: linear-gradient(160deg, #ffffff 30%, var(--tint-top) 100%);
-    padding: 36px 24px 88px;
+    padding: 40px 24px 88px;
+    min-height: calc(100vh - 236px);
+    display: flex;
+    align-items: center;
 }
 
 .hero-title {
@@ -625,514 +631,12 @@ html.js-reveal-ready .reveal-item.is-visible {
 }
 
 /* ==========================================================================
-   HOME PAGE — 2. CHARCOAL THREE-COLUMN BAND
-   ========================================================================== */
-
-.charcoal-band {
-    position: relative;
-    overflow: hidden;
-    background: var(--charcoal);
-    color: #ffffff;
-    padding: 60px 24px;
-}
-
-.charcoal-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 40px;
-}
-
-.charcoal-item {
-    position: relative;
-    flex: 1 1 260px;
-    padding-left: 22px;
-    transition: transform 0.28s var(--ease-executive);
-}
-
-.charcoal-item::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 2px;
-    background: var(--ruby);
-    transform-origin: top;
-    transition: transform 0.6s var(--ease-executive) var(--reveal-delay, 0s);
-}
-
-html.js-reveal-ready .charcoal-item::before {
-    transform: scaleY(0);
-}
-
-html.js-reveal-ready .charcoal-item.is-visible::before {
-    transform: scaleY(1);
-}
-
-.charcoal-item:hover {
-    transform: translateX(3px);
-}
-
-.charcoal-item h3 {
-    font-family: var(--font-heading);
-    margin: 0;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    font-size: 23px;
-}
-
-.charcoal-item p {
-    margin: 10px 0 0;
-    line-height: 1.6;
-    color: #d8d3d3;
-}
-
-/* ==========================================================================
-   HOME PAGE — 3. KEEP YOUR SALES TEAM BAND
-   ========================================================================== */
-
-.sales-band {
-    position: relative;
-    overflow: hidden;
-    background: #ffffff;
-    padding: 84px 24px;
-}
-
-.sales-inner {
-    text-align: center;
-}
-
-.sales-inner h2 {
-    font-family: var(--font-heading);
-    margin: 0;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    font-size: 26px;
-}
-
-.sales-inner p {
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--body-gray);
-    margin: 18px auto 0;
-    max-width: 680px;
-}
-
-/* ==========================================================================
-   HOME PAGE — 4. HOW WE DO IT (4-STEP CARDS)
-   ========================================================================== */
-
-.how-section {
-    position: relative;
-    overflow: hidden;
-    background: var(--tint-alt);
-    padding: 80px 24px 96px;
-}
-
-.section-title {
-    font-family: var(--font-heading);
-    margin: 0 0 40px;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    font-size: 26px;
-}
-
-.steps-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-}
-
-.step-card {
-    flex: 1 1 220px;
-    position: relative;
-    background: #ffffff;
-    border-radius: 14px;
-    border: 1px solid transparent;
-    box-shadow: 0 14px 36px rgba(70, 15, 20, 0.08);
-    padding: 28px 24px;
-    transition:
-        transform 0.32s var(--ease-executive),
-        box-shadow 0.32s var(--ease-executive),
-        border-color 0.25s ease;
-}
-
-.step-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(155, 17, 30, 0.22);
-    box-shadow: 0 20px 44px rgba(70, 15, 20, 0.13);
-}
-
-.step-number {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    border: 1px solid var(--ruby);
-    box-shadow: 0 0 0 6px #FBF1F0;
-    color: var(--ruby);
-    background: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-heading);
-    font-weight: 700;
-    font-size: 18px;
-    transition:
-        background-color 0.28s var(--ease-executive),
-        color 0.28s var(--ease-executive),
-        box-shadow 0.28s var(--ease-executive),
-        transform 0.28s var(--ease-executive);
-}
-
-.step-card:hover .step-number {
-    background: var(--ruby);
-    color: #ffffff;
-    box-shadow: 0 0 0 6px rgba(155, 17, 30, 0.12);
-    transform: scale(1.04);
-}
-
-.step-card h3 {
-    font-family: var(--font-heading);
-    margin: 22px 0 0;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    font-size: 17px;
-}
-
-.step-card p {
-    margin: 10px 0 0;
-    line-height: 1.6;
-    color: var(--body-gray);
-}
-
-/* ==========================================================================
-   HOME PAGE — 5. ONE SIMPLE PRICING MODEL
-   ========================================================================== */
-
-.pricing-section {
-    position: relative;
-    overflow: hidden;
-    background: #ffffff;
-    padding: 84px 24px;
-}
-
-.pricing-section .section-title {
-    margin-bottom: 0;
-}
-
-.pricing-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    margin-top: 36px;
-}
-
-.pricing-card {
-    flex: 1 1 320px;
-    position: relative;
-    overflow: hidden;
-    color: #ffffff;
-    border-radius: 16px;
-    padding: 36px;
-    transition: transform 0.34s var(--ease-executive), box-shadow 0.34s var(--ease-executive);
-}
-
-.pricing-card:hover {
-    transform: translateY(-4px);
-}
-
-.pricing-card-charcoal {
-    background: var(--charcoal);
-}
-
-.pricing-card-charcoal:hover {
-    box-shadow: 0 22px 44px rgba(27, 23, 25, 0.22);
-}
-
-.pricing-card-ruby {
-    background: var(--ruby);
-}
-
-.pricing-card-ruby:hover {
-    box-shadow: 0 22px 44px rgba(155, 17, 30, 0.26);
-}
-
-.pricing-sheen {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(270deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 65%);
-    pointer-events: none;
-    transition: opacity 0.35s ease, transform 0.45s var(--ease-executive);
-}
-
-.pricing-card:hover .pricing-sheen {
-    opacity: 1;
-    transform: translateX(-12px);
-}
-
-.pricing-tier {
-    font-weight: 600;
-    position: relative;
-}
-
-.pricing-rate {
-    font-family: var(--font-heading);
-    margin: 12px 0 0;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    font-size: 47px;
-    font-weight: 800;
-    position: relative;
-}
-
-.pricing-sub {
-    opacity: 0.85;
-    position: relative;
-}
-
-.pricing-note {
-    margin: 24px 0 0;
-    line-height: 1.6;
-    color: var(--body-gray);
-}
-
-/* ==========================================================================
-   HOME PAGE — 6. STRAIGHT ANSWERS, BEFORE YOU CALL (FAQ)
-   ========================================================================== */
-
-.faq-section {
-    background: var(--tint-alt);
-    padding: 80px 24px;
-}
-
-.faq-heading {
-    margin-bottom: 28px;
-}
-
-.faq-grid {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: 40px;
-}
-
-.faq-item {
-    flex: 1 1 440px;
-    border-top: 2px solid var(--border-rose);
-    padding: 22px 0;
-    transition: border-color 0.25s ease, padding-left 0.25s var(--ease-executive);
-}
-
-.faq-item:hover {
-    border-top-color: var(--ruby);
-    padding-left: 4px;
-}
-
-.faq-item h3 {
-    font-family: var(--font-heading);
-    margin: 0;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    font-size: 17px;
-    transition: color 0.2s ease;
-}
-
-.faq-item:hover h3 {
-    color: var(--ruby);
-}
-
-.faq-item p {
-    margin: 10px 0 0;
-    line-height: 1.6;
-    color: var(--body-gray);
-}
-
-/* ==========================================================================
-   HOME PAGE — 7. NEED HELP BEYOND THE BENCH?
-   ========================================================================== */
-
-.consulting-section {
-    background: #F5F5F5;
-    padding: 56px 24px;
-}
-
-.consulting-inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.consulting-copy {
-    flex: 1 1 420px;
-}
-
-.consulting-copy h2 {
-    font-family: var(--font-heading);
-    margin: 0;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    font-size: 25px;
-}
-
-.consulting-copy p {
-    margin: 12px 0 0;
-    line-height: 1.6;
-    color: var(--body-gray);
-}
-
-/* ==========================================================================
-   HOME PAGE — 8. LET'S DISCUSS YOUR BENCH
-   ========================================================================== */
-
-.talk-section {
-    background: #ffffff;
-    padding: 80px 24px;
-}
-
-.talk-inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 72px;
-    align-items: center;
-}
-
-.talk-copy {
-    flex: 1 1 440px;
-}
-
-.talk-copy h2 {
-    font-family: var(--font-heading);
-    margin: 0;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    font-size: 26px;
-}
-
-.talk-copy p {
-    margin: 18px 0 0;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--body-gray);
-}
-
-.talk-form-col {
-    flex: 1 1 380px;
-}
-
-.bench-card {
-    border: 1px solid #dddddd;
-    border-top: 6px solid var(--ruby);
-    border-radius: 6px;
-    padding: 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    background: #ffffff;
-    transition: box-shadow 0.3s var(--ease-executive);
-}
-
-.bench-card:focus-within {
-    box-shadow: 0 18px 42px rgba(70, 15, 20, 0.08);
-}
-
-.bench-card h3 {
-    font-family: var(--font-heading);
-    margin: 0;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    font-size: 20px;
-}
-
-.form-label {
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.form-input {
-    width: 100%;
-    border-radius: 4px;
-    font-family: var(--font-body);
-    font-size: 14px;
-    height: 48px;
-    padding: 0 12px;
-    border: 1px solid #888888;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.form-input:focus {
-    outline: none;
-    border-color: var(--ruby);
-    box-shadow: 0 0 0 3px rgba(155, 17, 30, 0.12);
-}
-
-.form-file {
-    width: 100%;
-    border-radius: 4px;
-    font-family: var(--font-body);
-    font-size: 14px;
-    padding: 18px;
-    border: 2px dashed #999999;
-    cursor: pointer;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.form-file:hover,
-.form-file.is-dragover {
-    border-color: var(--ruby);
-    background-color: #FDF7F7;
-}
-
-.file-hint {
-    font-size: 12px;
-    color: var(--gray);
-    margin-top: -8px;
-}
-
-.form-feedback {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ruby);
-    animation: heroFadeUp 0.35s var(--ease-executive) both;
-}
-
-.form-feedback.is-success {
-    color: #166534;
-}
-
-.btn-ruby-submit {
-    height: 52px;
-    background: var(--ruby);
-    color: #ffffff;
-    border: 0;
-    border-radius: 4px;
-    font-family: var(--font-body);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition:
-        background-color 0.22s ease,
-        transform 0.25s var(--ease-executive),
-        box-shadow 0.25s var(--ease-executive);
-}
-
-.btn-ruby-submit:hover {
-    background: #840E19;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(155, 17, 30, 0.24);
-}
-
-.btn-ruby-submit:active {
-    transform: translateY(0);
-}
-
-/* ==========================================================================
    HOW WE DO IT PAGE — TWO-COLUMN STICKY INTRO & 5-STEP TIMELINE
    ========================================================================== */
 
 .how-page-main {
     background-color: var(--tint-top);
-    padding: 30px 24px 96px;
+    padding: 40px 24px 96px;
     min-height: calc(100vh - 91px);
 }
 
@@ -1143,11 +647,10 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
     gap: 56px;
 }
 
-/* Left Sticky Column */
 .how-page-intro {
     flex: 0 0 320px;
     position: sticky;
-    top: 112px;
+    top: 100px;
 }
 
 .how-page-title {
@@ -1186,7 +689,6 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
     font-size: 13.5px;
 }
 
-/* Right 5-Step Vertical Timeline */
 .how-timeline {
     flex: 1 1 auto;
     max-width: 680px;
@@ -1196,7 +698,6 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
     gap: 20px;
 }
 
-/* Disabled standalone track so the connector never extends past badge 5 */
 .how-timeline-line {
     display: none;
 }
@@ -1209,7 +710,6 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
     gap: 18px;
 }
 
-/* Connector line drawn only between consecutive steps (1 -> 2 -> 3 -> 4 -> 5) */
 .how-timeline-item:not(:last-of-type)::before {
     content: "";
     position: absolute;
@@ -1290,257 +790,13 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
 }
 
 /* ==========================================================================
-   FOOTER
-   ========================================================================== */
-
-.site-footer {
-    background: var(--black);
-    color: #ffffff;
-    padding: 48px 24px;
-}
-
-.footer-inner {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.footer-logo-img {
-    width: 150px;
-    height: auto;
-}
-
-.footer-contact {
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-.footer-copy {
-    color: #bbbbbb;
-    font-size: 14px;
-}
-
-/* ==========================================================================
-   TABLET & MOBILE RESPONSIVENESS
-   ========================================================================== */
-
-@media (max-width: 1024px) {
-    .hero-right {
-        flex: 0 1 284px;
-        padding-top: 24px;
-        padding-right: 18px;
-    }
-
-    .step-card {
-        flex: 1 1 calc(50% - 12px);
-    }
-
-    .talk-inner {
-        gap: 40px;
-    }
-}
-
-@media (max-width: 960px) {
-    .how-page-main {
-        padding: 48px 24px 76px;
-    }
-
-    .how-page-grid {
-        flex-direction: column;
-        gap: 40px;
-    }
-
-    .how-page-intro {
-        flex: none;
-        width: 100%;
-        position: static;
-    }
-
-    .how-page-callout br {
-        display: none;
-    }
-
-    .how-page-callout p {
-        max-width: 440px;
-    }
-
-    .how-timeline {
-        width: 100%;
-        max-width: 100%;
-    }
-}
-
-@media (max-width: 860px) {
-    .desktop-nav {
-        display: none;
-    }
-
-    .mobile-toggle {
-        display: flex;
-    }
-
-    .hero-right {
-        flex: 1 1 100%;
-        padding-top: 28px;
-        padding-right: 18px;
-    }
-
-    .faq-item {
-        flex: 1 1 100%;
-    }
-}
-
-@media (max-width: 600px) {
-    .site-header,
-    .site-header.is-scrolled {
-        padding: 14px 18px;
-    }
-
-    .header-logo-img,
-    .site-header.is-scrolled .header-logo-img {
-        width: 148px;
-    }
-
-    .hero-section {
-        padding: 28px 18px 64px;
-    }
-
-    .hero-title {
-        font-size: 24px;
-        line-height: 1.22;
-    }
-
-    .hero-point {
-        flex: 1 1 100%;
-    }
-
-    .hero-actions .btn-gray,
-    .hero-actions .btn-outline,
-    .consulting-inner .btn-black {
-        width: 100%;
-    }
-
-    .charcoal-band {
-        padding: 48px 18px;
-    }
-
-    .charcoal-grid {
-        gap: 28px;
-    }
-
-    .sales-band {
-        padding: 60px 18px;
-    }
-
-    .how-section {
-        padding: 60px 18px 72px;
-    }
-
-    .step-card {
-        flex: 1 1 100%;
-    }
-
-    .pricing-section {
-        padding: 60px 18px;
-    }
-
-    .pricing-card {
-        flex: 1 1 100%;
-        padding: 28px 24px;
-    }
-
-    .faq-section {
-        padding: 60px 18px;
-    }
-
-    .consulting-section {
-        padding: 44px 18px;
-    }
-
-    .talk-section {
-        padding: 60px 18px;
-    }
-
-    .talk-inner {
-        gap: 32px;
-    }
-
-    .bench-card {
-        padding: 22px 18px;
-    }
-
-    .how-page-main {
-        padding: 36px 18px 64px;
-    }
-
-    .how-page-title {
-        font-size: 30px;
-    }
-
-    .how-page-cta .btn-gray {
-        width: 100%;
-    }
-
-    .how-timeline-item {
-        gap: 14px;
-    }
-
-    .how-timeline-item:not(:last-of-type)::before {
-        left: 15px;
-        top: 16px;
-        bottom: -36px;
-    }
-
-    .timeline-badge {
-        flex: 0 0 32px;
-        width: 32px;
-        height: 32px;
-        font-size: 12px;
-        border-radius: 7px;
-    }
-
-    .timeline-card {
-        padding: 18px 18px;
-    }
-
-    .site-footer {
-        padding: 40px 18px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
-
-    html.js-reveal-ready .reveal-item {
-        opacity: 1;
-        transform: none;
-    }
-
-    html.js-reveal-ready .charcoal-item::before {
-        transform: scaleY(1);
-    }
-}
-
-/* ==========================================================================
    PRICING PAGE — LEFT DETAIL CARDS & RIGHT STICKY SUMMARY
    ========================================================================== */
 
 .pricing-page-main {
     background-color: var(--tint-alt);
     border-top: 1px solid #EFEAE9;
-    padding: 72px 24px 96px;
+    padding: 40px 24px 96px;
     min-height: calc(100vh - 91px);
 }
 
@@ -1551,7 +807,6 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
     gap: 56px;
 }
 
-/* Left Column: 3 Stacked White Cards */
 .pricing-cards-stack {
     flex: 1 1 auto;
     max-width: 680px;
@@ -1605,11 +860,10 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
     color: var(--gray);
 }
 
-/* Right Sticky Column */
 .pricing-page-intro {
     flex: 0 0 340px;
     position: sticky;
-    top: 112px;
+    top: 100px;
 }
 
 .pricing-page-title {
@@ -1655,58 +909,379 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
     font-size: 13.5px;
 }
 
-/* Tablet & Mobile Responsiveness for Pricing Page */
-@media (max-width: 960px) {
-    .pricing-page-main {
-        padding: 48px 24px 76px;
-    }
+/* ==========================================================================
+   WHO WE ARE PAGE — CENTERED INTRO & THREE SLANTED PARALLELOGRAM CARDS
+   ========================================================================== */
 
-    .pricing-page-grid {
-        flex-direction: column-reverse;
-        gap: 36px;
-    }
-
-    .pricing-page-intro {
-        flex: none;
-        width: 100%;
-        position: static;
-    }
-
-    .pricing-cards-stack {
-        width: 100%;
-        max-width: 100%;
-    }
+.who-page-main {
+    background-color: var(--tint-top);
+    padding: 40px 24px 88px;
+    min-height: calc(100vh - 91px);
+    display: flex;
+    align-items: flex-start;
 }
 
-@media (max-width: 600px) {
-    .pricing-page-main {
-        padding: 36px 18px 64px;
-    }
+.who-page-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 
-    .pricing-page-title {
-        font-size: 30px;
-    }
+.who-page-header {
+    text-align: center;
+    max-width: 680px;
+}
 
-    .pricing-page-cta .btn-gray {
-        width: 100%;
-    }
+.who-page-title {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--black);
+    margin: 0;
+}
 
-    .pricing-detail-card {
-        padding: 22px 20px;
-    }
+.who-page-subtitle {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--black);
+    margin: 22px 0 0;
+}
+
+.who-page-lead {
+    margin: 14px auto 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--body-gray);
+}
+
+.who-page-lead strong {
+    font-weight: 600;
+}
+
+.who-cards-grid {
+    width: 100%;
+    max-width: 1020px;
+    margin-top: 44px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.who-card {
+    position: relative;
+    padding: 34px 36px 36px;
+    clip-path: polygon(22px 0%, 100% 0%, calc(100% - 22px) 100%, 0% 100%);
+    transition: transform 0.32s var(--ease-executive);
+}
+
+.who-card:hover {
+    transform: translateY(-4px);
+}
+
+.who-card h3 {
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin: 0;
+}
+
+.who-card p {
+    margin: 12px 0 0;
+    font-size: 13.5px;
+    line-height: 1.62;
+}
+
+.who-card-black {
+    background-color: var(--black);
+    color: #ffffff;
+}
+
+.who-card-black p {
+    color: #E6E2E2;
+}
+
+.who-card-stone {
+    background-color: #E7DFDD;
+    color: var(--black);
+}
+
+.who-card-stone p {
+    color: #3D3939;
+}
+
+.who-card-ruby {
+    background-color: var(--ruby);
+    color: #ffffff;
+}
+
+.who-card-ruby p {
+    color: #F7EFEF;
+}
+
+.who-page-cta {
+    margin-top: 42px;
+    text-align: center;
+}
+
+.who-page-cta .btn-gray {
+    min-height: 46px;
+    padding: 0 26px;
+    font-size: 13.5px;
+}
+
+/* ==========================================================================
+   BUSINESS CONSULTING PAGE — HELP CARDS, RUBY BANNER & HOW WE WORK
+   ========================================================================== */
+
+.consulting-page-main {
+    background-color: var(--tint-top);
+    padding: 36px 24px 88px;
+    min-height: calc(100vh - 91px);
+}
+
+.consulting-page-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.consulting-page-header {
+    text-align: center;
+    max-width: 680px;
+}
+
+.consulting-page-title {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: var(--black);
+    margin: 0;
+}
+
+.consulting-page-lead {
+    margin: 16px auto 0;
+    font-size: 15px;
+    line-height: 1.62;
+    color: var(--body-gray);
+}
+
+.consulting-subhead {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--black);
+    text-align: center;
+    margin: 0;
+}
+
+.consulting-help-section {
+    width: 100%;
+    max-width: 1020px;
+    margin-top: 42px;
+}
+
+.help-cards-grid {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.help-card {
+    background-color: #ffffff;
+    border: 1px solid rgba(227, 214, 212, 0.55);
+    border-radius: 12px;
+    padding: 24px 22px 26px;
+    box-shadow: 0 10px 28px rgba(70, 15, 20, 0.055);
+    transition:
+        transform 0.3s var(--ease-executive),
+        box-shadow 0.3s var(--ease-executive),
+        border-color 0.25s ease;
+}
+
+.help-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(155, 17, 30, 0.24);
+    box-shadow: 0 16px 36px rgba(70, 15, 20, 0.1);
+}
+
+.help-card h3 {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--black);
+    margin: 0;
+}
+
+.help-card p {
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.58;
+    color: var(--body-gray);
+}
+
+.rebrand-banner {
+    width: 100%;
+    max-width: 1020px;
+    margin-top: 28px;
+    background-color: var(--ruby);
+    border-radius: 12px;
+    padding: 40px 32px;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 16px 38px rgba(155, 17, 30, 0.18);
+}
+
+.rebrand-eyebrow {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.rebrand-title {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin: 12px 0 0;
+}
+
+.rebrand-subtitle {
+    margin: 10px auto 0;
+    max-width: 640px;
+    font-size: 14px;
+    line-height: 1.58;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.rebrand-tags {
+    list-style: none;
+    margin: 22px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.rebrand-tags li {
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: rgba(74, 5, 9, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-radius: 4px;
+    padding: 6px 14px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rebrand-tags li:hover {
+    background-color: rgba(74, 5, 9, 0.45);
+    border-color: rgba(255, 255, 255, 0.55);
+}
+
+.consulting-work-section {
+    width: 100%;
+    max-width: 1020px;
+    margin-top: 46px;
+}
+
+.work-cards-grid {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.work-card {
+    position: relative;
+    padding: 28px 34px 30px;
+    color: #ffffff;
+    clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
+    transition: transform 0.32s var(--ease-executive);
+}
+
+.work-card:hover {
+    transform: translateY(-4px);
+}
+
+.work-card h3 {
+    font-family: var(--font-heading);
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    margin: 0;
+}
+
+.work-card p {
+    margin: 10px 0 0;
+    font-size: 13px;
+    line-height: 1.58;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.work-card-black {
+    background-color: var(--black);
+}
+
+.work-card-gray {
+    background-color: #4D4D4D;
+}
+
+.work-card-ruby {
+    background-color: var(--ruby);
+}
+
+.consulting-page-cta {
+    margin-top: 44px;
+    text-align: center;
+}
+
+.consulting-cta-prompt {
+    font-family: var(--font-heading);
+    font-size: 16.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+    color: var(--black);
+    margin: 0 0 18px;
+}
+
+.consulting-page-cta .btn-gray {
+    min-height: 46px;
+    padding: 0 26px;
+    font-size: 13.5px;
 }
 
 /* ==========================================================================
    CONTACT PAGE — FORM CARD & STICKY CONTACT DETAILS
    ========================================================================== */
 
-.w-full {
-    width: 100%;
-}
-
 .contact-page-main {
     background-color: var(--tint-top);
-    padding: 30px 24px 96px;
+    padding: 36px 24px 96px;
     min-height: calc(100vh - 91px);
 }
 
@@ -1717,7 +1292,6 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
     gap: 56px;
 }
 
-/* Left Column: Ruby-Topped Form Card */
 .contact-form-col {
     flex: 1 1 auto;
     max-width: 680px;
@@ -1770,6 +1344,11 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
     display: flex;
     flex-direction: column;
     gap: 7px;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .label-optional {
@@ -1869,11 +1448,47 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
     white-space: nowrap;
 }
 
-/* Right Sticky Column */
+.form-feedback {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ruby);
+    animation: heroFadeUp 0.35s var(--ease-executive) both;
+}
+
+.form-feedback.is-success {
+    color: #166534;
+}
+
+.btn-ruby-submit {
+    height: 52px;
+    background: var(--ruby);
+    color: #ffffff;
+    border: 0;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.22s ease,
+        transform 0.25s var(--ease-executive),
+        box-shadow 0.25s var(--ease-executive);
+}
+
+.btn-ruby-submit:hover {
+    background: #840E19;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(155, 17, 30, 0.24);
+}
+
+.btn-ruby-submit:active {
+    transform: translateY(0);
+}
+
 .contact-page-intro {
     flex: 0 0 340px;
     position: sticky;
-    top: 108px;
+    top: 100px;
 }
 
 .contact-page-title {
@@ -1972,187 +1587,100 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
     color: var(--black);
 }
 
-/* Tablet & Mobile Responsiveness for Contact Page */
-@media (max-width: 960px) {
-    .contact-page-main {
-        padding: 48px 24px 76px;
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.site-footer {
+    background: var(--black);
+    color: #ffffff;
+    padding: 48px 24px;
+}
+
+.footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo-img {
+    width: 150px;
+    height: auto;
+}
+
+.footer-contact {
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.footer-copy {
+    color: #bbbbbb;
+    font-size: 14px;
+}
+
+/* ==========================================================================
+   TABLET & MOBILE RESPONSIVENESS
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    .hero-section {
+        min-height: auto;
     }
 
+    .hero-right {
+        flex: 0 1 284px;
+        padding-top: 24px;
+        padding-right: 18px;
+    }
+}
+
+@media (max-width: 960px) {
+    .how-page-main,
+    .pricing-page-main,
+    .contact-page-main,
+    .consulting-page-main {
+        padding: 36px 24px 76px;
+    }
+
+    .how-page-grid {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .pricing-page-grid,
     .contact-page-grid {
         flex-direction: column-reverse;
         gap: 36px;
     }
 
+    .how-page-intro,
+    .pricing-page-intro,
     .contact-page-intro {
         flex: none;
         width: 100%;
         position: static;
     }
 
+    .how-page-callout br,
     .contact-page-callout br {
         display: none;
     }
 
+    .how-page-callout p {
+        max-width: 440px;
+    }
+
+    .how-timeline,
+    .pricing-cards-stack,
     .contact-form-col {
         width: 100%;
         max-width: 100%;
     }
-}
 
-@media (max-width: 600px) {
-    .contact-page-main {
-        padding: 36px 18px 64px;
-    }
-
-    .contact-page-title {
-        font-size: 30px;
-    }
-
-    .contact-form-card {
-        padding: 24px 20px 26px;
-    }
-
-    .contact-row-2 {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-}
-
-/* ==========================================================================
-   WHO WE ARE PAGE — CENTERED INTRO & THREE SLANTED PARALLELOGRAM CARDS
-   ========================================================================== */
-
-.who-page-main {
-    background-color: var(--tint-top);
-    padding: 72px 24px 88px;
-    min-height: calc(100vh - 91px);
-    display: flex;
-    align-items: center;
-}
-
-.who-page-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.who-page-header {
-    text-align: center;
-    max-width: 680px;
-}
-
-.who-page-title {
-    font-family: var(--font-heading);
-    font-size: 36px;
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    color: var(--black);
-    margin: 0;
-}
-
-.who-page-subtitle {
-    font-family: var(--font-heading);
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -0.015em;
-    color: var(--black);
-    margin: 22px 0 0;
-}
-
-.who-page-lead {
-    margin: 14px auto 0;
-    font-size: 14.5px;
-    line-height: 1.65;
-    color: var(--body-gray);
-}
-
-.who-page-lead strong {
-    font-weight: 600;
-}
-
-/* Three Slanted Parallelogram Cards */
-.who-cards-grid {
-    width: 100%;
-    max-width: 1020px;
-    margin-top: 44px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.who-card {
-    position: relative;
-    padding: 34px 36px 36px;
-    clip-path: polygon(22px 0%, 100% 0%, calc(100% - 22px) 100%, 0% 100%);
-    transition: transform 0.32s var(--ease-executive);
-}
-
-.who-card:hover {
-    transform: translateY(-4px);
-}
-
-.who-card h3 {
-    font-family: var(--font-heading);
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    margin: 0;
-}
-
-.who-card p {
-    margin: 12px 0 0;
-    font-size: 13.5px;
-    line-height: 1.62;
-}
-
-/* Card 1: Deep Black */
-.who-card-black {
-    background-color: var(--black);
-    color: #ffffff;
-}
-
-.who-card-black p {
-    color: #E6E2E2;
-}
-
-/* Card 2: Warm Stone */
-.who-card-stone {
-    background-color: #E7DFDD;
-    color: var(--black);
-}
-
-.who-card-stone p {
-    color: #3D3939;
-}
-
-/* Card 3: Jewel Ruby */
-.who-card-ruby {
-    background-color: var(--ruby);
-    color: #ffffff;
-}
-
-.who-card-ruby p {
-    color: #F7EFEF;
-}
-
-.who-page-cta {
-    margin-top: 42px;
-    text-align: center;
-}
-
-.who-page-cta .btn-gray {
-    min-height: 46px;
-    padding: 0 26px;
-    font-size: 13.5px;
-}
-
-/* Tablet & Mobile Responsiveness for Who We Are Page */
-@media (max-width: 920px) {
     .who-page-main {
-        padding: 52px 24px 72px;
+        padding: 40px 24px 72px;
     }
 
     .who-cards-grid {
@@ -2164,280 +1692,6 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
     .who-card {
         padding: 28px 32px;
         clip-path: polygon(16px 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
-    }
-}
-
-@media (max-width: 600px) {
-    .who-page-main {
-        padding: 40px 18px 60px;
-    }
-
-    .who-page-title {
-        font-size: 28px;
-    }
-
-    .who-page-subtitle {
-        font-size: 17px;
-    }
-
-    .who-card {
-        padding: 24px 24px;
-        clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
-    }
-
-    .who-page-cta,
-    .who-page-cta .btn-gray {
-        width: 100%;
-    }
-}
-
-/* ==========================================================================
-   BUSINESS CONSULTING PAGE — HELP CARDS, RUBY BANNER & HOW WE WORK
-   ========================================================================== */
-
-.consulting-page-main {
-    background-color: var(--tint-top);
-    padding: 20px 24px 88px;
-    min-height: calc(100vh - 91px);
-}
-
-.consulting-page-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.consulting-page-header {
-    text-align: center;
-    max-width: 680px;
-}
-
-.consulting-page-title {
-    font-family: var(--font-heading);
-    font-size: 36px;
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.025em;
-    color: var(--black);
-    margin: 0;
-}
-
-.consulting-page-lead {
-    margin: 16px auto 0;
-    font-size: 15px;
-    line-height: 1.62;
-    color: var(--body-gray);
-}
-
-.consulting-subhead {
-    font-family: var(--font-heading);
-    font-size: 19px;
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    color: var(--black);
-    text-align: center;
-    margin: 0;
-}
-
-/* Section 1: Where we help (4 Cards) */
-.consulting-help-section {
-    width: 100%;
-    max-width: 1020px;
-    margin-top: 46px;
-}
-
-.help-cards-grid {
-    margin-top: 22px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-}
-
-.help-card {
-    background-color: #ffffff;
-    border: 1px solid rgba(227, 214, 212, 0.55);
-    border-radius: 12px;
-    padding: 24px 22px 26px;
-    box-shadow: 0 10px 28px rgba(70, 15, 20, 0.055);
-    transition:
-        transform 0.3s var(--ease-executive),
-        box-shadow 0.3s var(--ease-executive),
-        border-color 0.25s ease;
-}
-
-.help-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(155, 17, 30, 0.24);
-    box-shadow: 0 16px 36px rgba(70, 15, 20, 0.1);
-}
-
-.help-card h3 {
-    font-family: var(--font-heading);
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    color: var(--black);
-    margin: 0;
-}
-
-.help-card p {
-    margin: 10px 0 0;
-    font-size: 13px;
-    line-height: 1.58;
-    color: var(--body-gray);
-}
-
-/* Section 2: Rebranding & Effective Market Positioning Ruby Banner */
-.rebrand-banner {
-    width: 100%;
-    max-width: 1020px;
-    margin-top: 28px;
-    background-color: var(--ruby);
-    border-radius: 12px;
-    padding: 40px 32px;
-    text-align: center;
-    color: #ffffff;
-    box-shadow: 0 16px 38px rgba(155, 17, 30, 0.18);
-}
-
-.rebrand-eyebrow {
-    display: block;
-    font-family: var(--font-heading);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.85);
-}
-
-.rebrand-title {
-    font-family: var(--font-heading);
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 1.22;
-    letter-spacing: -0.02em;
-    color: #ffffff;
-    margin: 12px 0 0;
-}
-
-.rebrand-subtitle {
-    margin: 10px auto 0;
-    max-width: 640px;
-    font-size: 14px;
-    line-height: 1.58;
-    color: rgba(255, 255, 255, 0.92);
-}
-
-.rebrand-tags {
-    list-style: none;
-    margin: 22px 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-}
-
-.rebrand-tags li {
-    font-family: var(--font-body);
-    font-size: 12.5px;
-    font-weight: 600;
-    color: #ffffff;
-    background-color: rgba(74, 5, 9, 0.28);
-    border: 1px solid rgba(255, 255, 255, 0.34);
-    border-radius: 4px;
-    padding: 6px 14px;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.rebrand-tags li:hover {
-    background-color: rgba(74, 5, 9, 0.45);
-    border-color: rgba(255, 255, 255, 0.55);
-}
-
-/* Section 3: How we work (3 Slanted Parallelogram Cards) */
-.consulting-work-section {
-    width: 100%;
-    max-width: 1020px;
-    margin-top: 46px;
-}
-
-.work-cards-grid {
-    margin-top: 22px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.work-card {
-    position: relative;
-    padding: 28px 34px 30px;
-    color: #ffffff;
-    clip-path: polygon(20px 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
-    transition: transform 0.32s var(--ease-executive);
-}
-
-.work-card:hover {
-    transform: translateY(-4px);
-}
-
-.work-card h3 {
-    font-family: var(--font-heading);
-    font-size: 15.5px;
-    font-weight: 700;
-    line-height: 1.25;
-    letter-spacing: -0.015em;
-    color: #ffffff;
-    margin: 0;
-}
-
-.work-card p {
-    margin: 10px 0 0;
-    font-size: 13px;
-    line-height: 1.58;
-    color: rgba(255, 255, 255, 0.9);
-}
-
-.work-card-black {
-    background-color: var(--black);
-}
-
-.work-card-gray {
-    background-color: #4D4D4D;
-}
-
-.work-card-ruby {
-    background-color: var(--ruby);
-}
-
-/* Section 4: Bottom Closing CTA */
-.consulting-page-cta {
-    margin-top: 44px;
-    text-align: center;
-}
-
-.consulting-cta-prompt {
-    font-family: var(--font-heading);
-    font-size: 16.5px;
-    font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -0.015em;
-    color: var(--black);
-    margin: 0 0 18px;
-}
-
-.consulting-page-cta .btn-gray {
-    min-height: 46px;
-    padding: 0 26px;
-    font-size: 13.5px;
-}
-
-/* Tablet & Mobile Responsiveness for Business Consulting Page */
-@media (max-width: 960px) {
-    .consulting-page-main {
-        padding: 48px 24px 72px;
     }
 
     .help-cards-grid {
@@ -2457,13 +1711,122 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
     }
 }
 
-@media (max-width: 600px) {
-    .consulting-page-main {
-        padding: 36px 18px 60px;
+@media (max-width: 860px) {
+    .desktop-nav {
+        display: none;
     }
 
+    .mobile-toggle {
+        display: flex;
+    }
+
+    .hero-right {
+        flex: 1 1 100%;
+        padding-top: 28px;
+        padding-right: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .site-header,
+    .site-header.is-scrolled {
+        padding: 14px 18px;
+    }
+
+    .header-logo-img,
+    .site-header.is-scrolled .header-logo-img {
+        width: 148px;
+    }
+
+    .hero-section {
+        padding: 26px 18px 64px;
+    }
+
+    .hero-title {
+        font-size: 24px;
+        line-height: 1.22;
+    }
+
+    .hero-point {
+        flex: 1 1 100%;
+    }
+
+    .hero-actions .btn-gray,
+    .hero-actions .btn-outline {
+        width: 100%;
+    }
+
+    .how-page-main,
+    .pricing-page-main,
+    .contact-page-main,
+    .who-page-main,
+    .consulting-page-main {
+        padding: 28px 18px 64px;
+    }
+
+    .how-page-title,
+    .pricing-page-title,
+    .contact-page-title {
+        font-size: 30px;
+    }
+
+    .who-page-title,
     .consulting-page-title {
         font-size: 28px;
+    }
+
+    .who-page-subtitle {
+        font-size: 17px;
+    }
+
+    .how-page-cta .btn-gray,
+    .pricing-page-cta .btn-gray,
+    .who-page-cta,
+    .who-page-cta .btn-gray,
+    .consulting-page-cta,
+    .consulting-page-cta .btn-gray {
+        width: 100%;
+    }
+
+    .how-timeline-item {
+        gap: 14px;
+    }
+
+    .how-timeline-item:not(:last-of-type)::before {
+        left: 15px;
+        top: 16px;
+        bottom: -36px;
+    }
+
+    .timeline-badge {
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+        border-radius: 7px;
+    }
+
+    .timeline-card {
+        padding: 18px 18px;
+    }
+
+    .pricing-detail-card {
+        padding: 22px 20px;
+    }
+
+    .contact-form-card {
+        padding: 24px 20px 26px;
+    }
+
+    .contact-row-2 {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .who-card,
+    .work-card {
+        padding: 22px 24px;
+        clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
     }
 
     .help-cards-grid {
@@ -2478,13 +1841,26 @@ html.js-reveal-ready .charcoal-item.is-visible::before {
         font-size: 20px;
     }
 
-    .work-card {
-        padding: 22px 24px;
-        clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    .site-footer {
+        padding: 40px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 
-    .consulting-page-cta,
-    .consulting-page-cta .btn-gray {
-        width: 100%;
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    html.js-reveal-ready .reveal-item {
+        opacity: 1;
+        transform: none;
     }
 }

@@ -81,61 +81,69 @@
                         Share a few details. Want to talk before sending your bench report? That&#8217;s perfectly fine.
                     </p>
 
-                    <form id="contact-bench-form" novalidate>
-                        <div class="contact-row-2">
-                            <div class="contact-field">
-                                <label for="first-name" class="form-label">First name</label>
-                                <input id="first-name" name="first_name" type="text" class="contact-input" autocomplete="given-name" required>
-                            </div>
-                            <div class="contact-field">
-                                <label for="last-name" class="form-label">Last name</label>
-                                <input id="last-name" name="last_name" type="text" class="contact-input" autocomplete="family-name" required>
-                            </div>
-                        </div>
+                    <form id="contact-bench-form" action="contact-submit.php" method="POST" enctype="multipart/form-data" novalidate>
+                    <!-- Hidden spam protection fields -->
+                    <div class="hp-field" aria-hidden="true">
+                        <label for="website-url">Website</label>
+                        <input type="text" id="website-url" name="website_url" tabindex="-1" autocomplete="off">
+                    </div>
+                    <input type="hidden" name="form_source" value="contact">
+                    <input type="hidden" name="form_loaded_at" id="contact-loaded-at" value="">
 
-                        <div class="contact-row-2">
-                            <div class="contact-field">
-                                <label for="work-email" class="form-label">Work email</label>
-                                <input id="work-email" name="work_email" type="email" class="contact-input" autocomplete="email" required>
-                            </div>
-                            <div class="contact-field">
-                                <label for="company-name" class="form-label">Company name</label>
-                                <input id="company-name" name="company_name" type="text" class="contact-input" autocomplete="organization" required>
-                            </div>
-                        </div>
-
+                    <div class="contact-row-2">
                         <div class="contact-field">
-                            <label for="bench-message" class="form-label">Message</label>
-                            <textarea
-                                id="bench-message"
-                                name="message"
-                                rows="4"
-                                class="contact-textarea"
-                                placeholder="How many consultants are available, and in which skills?"
-                            ></textarea>
+                            <label for="first-name" class="form-label">First name</label>
+                            <input id="first-name" name="first_name" type="text" class="contact-input" autocomplete="given-name" required>
                         </div>
-
                         <div class="contact-field">
-                            <label for="contact-file" class="form-label">
-                                Bench report <span class="label-optional">(optional, you can send it later)</span>
-                            </label>
-                            <div class="contact-file-box" id="contact-file-box">
-                                <input
-                                    id="contact-file"
-                                    name="bench_report"
-                                    type="file"
-                                    accept=".pdf,.doc,.docx,.xls,.xlsx,.csv"
-                                    class="file-input-hidden"
-                                >
-                                <button type="button" class="btn-choose-file" id="contact-choose-btn">Choose File</button>
-                                <span class="file-chosen-text" id="contact-file-name">No file chosen</span>
-                            </div>
+                            <label for="last-name" class="form-label">Last name</label>
+                            <input id="last-name" name="last_name" type="text" class="contact-input" autocomplete="family-name" required>
                         </div>
+                    </div>
 
-                        <p id="contact-feedback" class="form-feedback" role="status" hidden></p>
+                    <div class="contact-row-2">
+                        <div class="contact-field">
+                            <label for="work-email" class="form-label">Work email</label>
+                            <input id="work-email" name="work_email" type="email" class="contact-input" autocomplete="email" required>
+                        </div>
+                        <div class="contact-field">
+                            <label for="company-name" class="form-label">Company name</label>
+                            <input id="company-name" name="company_name" type="text" class="contact-input" autocomplete="organization" required>
+                        </div>
+                    </div>
 
-                        <button type="submit" class="btn-ruby-submit w-full">Submit</button>
-                    </form>
+                    <div class="contact-field">
+                        <label for="bench-message" class="form-label">Message</label>
+                        <textarea
+                            id="bench-message"
+                            name="message"
+                            rows="4"
+                            class="contact-textarea"
+                            placeholder="How many consultants are available, and in which skills?"
+                        ></textarea>
+                    </div>
+
+                    <div class="contact-field">
+                        <label for="contact-file" class="form-label">
+                            Bench report <span class="label-optional">(optional, you can send it later)</span>
+                        </label>
+                        <div class="contact-file-box" id="contact-file-box">
+                            <input
+                                id="contact-file"
+                                name="bench_report"
+                                type="file"
+                                accept=".pdf,.doc,.docx,.xls,.xlsx,.csv"
+                                class="file-input-hidden"
+                            >
+                            <button type="button" class="btn-choose-file" id="contact-choose-btn">Choose File</button>
+                            <span class="file-chosen-text" id="contact-file-name">No file chosen</span>
+                        </div>
+                    </div>
+
+                    <p id="contact-feedback" class="form-feedback" role="status" hidden></p>
+
+                    <button type="submit" class="btn-ruby-submit w-full" id="contact-submit-btn">Submit</button>
+                </form>
                 </div>
             </section>
 

@@ -1,0 +1,26 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home4/aaryvpmw/benchx.pro/
+    - /bin/mkdir -p $DEPLOYPATH
+
+    # HTML pages
+    - /bin/cp index.html $DEPLOYPATH
+    - /bin/cp how-we-do-it.html $DEPLOYPATH
+    - /bin/cp pricing.html $DEPLOYPATH
+    - /bin/cp business-consulting.html $DEPLOYPATH
+    - /bin/cp who-we-are.html $DEPLOYPATH
+    - /bin/cp contact.html $DEPLOYPATH
+
+    # Static assets (CSS, JS, images)
+    - /bin/cp -R assets $DEPLOYPATH
+
+    # PHP form endpoint & protected mail/spam libraries
+    - /bin/cp contact-submit.php $DEPLOYPATH
+    - /bin/cp -R server $DEPLOYPATH
+
+    # Apache security & clean URL rules
+    - /bin/cp .htaccess $DEPLOYPATH
+
+    # PHP upload limits (10 MB bench reports)
+    - /bin/cp .user.ini $DEPLOYPATH

@@ -2,7 +2,7 @@
 /**
  * contact-submit.php
  * ------------------------------------------------------------
- * Validates BenchX form submissions (contact.html & index.html),
+ * Validates BenchX form submissions (contact & home pages),
  * verifies optional bench report attachments (type + MIME + size),
  * and sends the inquiry + attachment to erah611@gmail.com and hello@benchx.pro.
  */
@@ -15,7 +15,7 @@ const MAX_UPLOAD_BYTES = 10485760; // 10 MB
 
 $isAjax     = strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'xmlhttprequest';
 $source     = form_clean($_POST['form_source'] ?? 'contact');
-$returnPage = ($source === 'home') ? 'index.html#talk' : 'contact.html';
+$returnPage = ($source === 'home') ? '/#talk' : '/contact';
 
 function respond_and_exit($ok, $status, $message, $isAjax, $returnPage) {
     if ($isAjax) {
@@ -32,7 +32,7 @@ function respond_and_exit($ok, $status, $message, $isAjax, $returnPage) {
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: contact.html');
+    header('Location: /contact');
     exit();
 }
 

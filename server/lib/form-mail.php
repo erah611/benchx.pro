@@ -30,8 +30,15 @@ function form_log($logFile, $message) {
 }
 
 function form_redirect($page, $status) {
+    // Keep any #fragment after the query string so the page can read ?status=
+    $fragment = '';
+    $hashPos  = strpos($page, '#');
+    if ($hashPos !== false) {
+        $fragment = substr($page, $hashPos);
+        $page     = substr($page, 0, $hashPos);
+    }
     $separator = (strpos($page, '?') !== false) ? '&' : '?';
-    header('Location: ' . $page . $separator . 'status=' . rawurlencode($status));
+    header('Location: ' . $page . $separator . 'status=' . rawurlencode($status) . $fragment);
     exit();
 }
 
